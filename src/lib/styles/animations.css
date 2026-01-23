@@ -1,0 +1,313 @@
+/**
+ * Animation Styles
+ * La Nutria - Select Meats Boutique
+ * 
+ * Keyframe animations and transition utilities for micro-interactions.
+ */
+
+/* ===========================================
+ * KEYFRAME ANIMATIONS
+ * =========================================== */
+
+/* Fade In */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Fade In Up (for hero text, staggered content) */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Fade In Down */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scale In (for modals, cards) */
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Slide In Right (for mobile menu) */
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* Slide In Left */
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* Slide In Up (for bottom sheets, mobile nav) */
+@keyframes slideInUp {
+    from {
+        transform: translateY(100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+/* Pulse (for add to cart confirmation) */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Shake (for error states) */
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    10%,
+    30%,
+    50%,
+    70%,
+    90% {
+        transform: translateX(-5px);
+    }
+
+    20%,
+    40%,
+    60%,
+    80% {
+        transform: translateX(5px);
+    }
+}
+
+/* Spin (for loading) */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Glow Pulse (for CTAs) */
+@keyframes glowPulse {
+
+    0%,
+    100% {
+        box-shadow: var(--shadow-glow-primary);
+    }
+
+    50% {
+        box-shadow: 0 0 30px rgba(180, 2, 12, 0.6);
+    }
+}
+
+/* Shimmer (for loading skeletons) */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* ===========================================
+ * ANIMATION UTILITY CLASSES
+ * =========================================== */
+
+.animate-fadeIn {
+    animation: fadeIn var(--transition-base) var(--ease-out) forwards;
+}
+
+.animate-fadeInUp {
+    animation: fadeInUp var(--transition-slow) var(--ease-out) forwards;
+}
+
+.animate-fadeInDown {
+    animation: fadeInDown var(--transition-slow) var(--ease-out) forwards;
+}
+
+.animate-scaleIn {
+    animation: scaleIn var(--transition-base) var(--ease-out) forwards;
+}
+
+.animate-slideInRight {
+    animation: slideInRight var(--transition-slow) var(--ease-out) forwards;
+}
+
+.animate-slideInUp {
+    animation: slideInUp var(--transition-slow) var(--ease-out) forwards;
+}
+
+.animate-pulse {
+    animation: pulse var(--transition-slow) var(--ease-in-out);
+}
+
+.animate-shake {
+    animation: shake 0.5s var(--ease-in-out);
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+.animate-glow {
+    animation: glowPulse 2s var(--ease-in-out) infinite;
+}
+
+/* ===========================================
+ * SKELETON LOADING
+ * =========================================== */
+
+.skeleton {
+    background: linear-gradient(90deg,
+            var(--color-gray-800) 0%,
+            var(--color-gray-700) 50%,
+            var(--color-gray-800) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: var(--radius-md);
+}
+
+.skeleton-text {
+    height: 1em;
+    margin-bottom: 0.5em;
+}
+
+.skeleton-text:last-child {
+    width: 70%;
+}
+
+.skeleton-image {
+    aspect-ratio: 4 / 3;
+}
+
+/* ===========================================
+ * TRANSITION UTILITIES
+ * =========================================== */
+
+.transition-all {
+    transition: all var(--transition-base);
+}
+
+.transition-colors {
+    transition: color var(--transition-fast),
+        background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.transition-transform {
+    transition: transform var(--transition-base);
+}
+
+.transition-opacity {
+    transition: opacity var(--transition-base);
+}
+
+/* ===========================================
+ * HOVER EFFECTS
+ * =========================================== */
+
+.hover-lift {
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.hover-scale {
+    transition: transform var(--transition-fast);
+}
+
+.hover-scale:hover {
+    transform: scale(1.02);
+}
+
+.hover-glow:hover {
+    box-shadow: var(--shadow-glow-primary);
+}
+
+/* ===========================================
+ * STAGGERED ANIMATIONS
+ * =========================================== */
+
+.stagger-1 {
+    animation-delay: 0.1s;
+}
+
+.stagger-2 {
+    animation-delay: 0.2s;
+}
+
+.stagger-3 {
+    animation-delay: 0.3s;
+}
+
+.stagger-4 {
+    animation-delay: 0.4s;
+}
+
+.stagger-5 {
+    animation-delay: 0.5s;
+}
+
+/* Initial state for staggered elements */
+[class*='stagger-'] {
+    opacity: 0;
+}

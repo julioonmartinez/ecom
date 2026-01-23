@@ -1,11 +1,77 @@
+<!--
+  Root Layout
+  Provides global styles, header, footer, and mobile navigation.
+-->
 <script lang="ts">
-	import favicon from '$lib/assets/favicon.svg';
+	import '$lib/styles/variables.css';
+	import '$lib/styles/reset.css';
+	import '$lib/styles/typography.css';
+	import '$lib/styles/animations.css';
+
+	import Header from '$lib/presentation/components/layout/Header.svelte';
+	import Footer from '$lib/presentation/components/layout/Footer.svelte';
+	import MobileNav from '$lib/presentation/components/layout/MobileNav.svelte';
 
 	let { children } = $props();
+
+	// Cart count - will be connected to store later
+	let cartCount = $state(0);
+
+	// Mobile menu state
+	let menuOpen = $state(false);
+
+	function toggleMenu() {
+		menuOpen = !menuOpen;
+	}
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
+	<title>La Nutria | Cortes Selectos - Zamora, Michoacán</title>
+	<meta
+		name="description"
+		content="La Nutria - Carnicería selecta en Zamora, Michoacán. Cortes premium de res, cerdo y aves. Calcula tu parrillada y ordena por WhatsApp."
+	/>
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="theme-color" content="#000000" />
+
+	<!-- Open Graph -->
+	<meta property="og:title" content="La Nutria | Cortes Selectos" />
+	<meta
+		property="og:description"
+		content="Carnicería selecta en Zamora. Cortes premium para paladares exigentes."
+	/>
+	<meta property="og:type" content="website" />
+	<meta property="og:locale" content="es_MX" />
 </svelte:head>
 
-{@render children()}
+<div class="app">
+	<Header {cartCount} onMenuToggle={toggleMenu} />
+
+	<main class="main-content">
+		{@render children()}
+	</main>
+
+	<Footer />
+
+	<MobileNav {cartCount} />
+</div>
+
+<style>
+	.app {
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.main-content {
+		flex: 1;
+		/* Account for header on non-hero pages */
+	}
+
+	/* Add bottom padding for mobile nav */
+	@media (max-width: 1023px) {
+		.main-content {
+			padding-bottom: var(--mobile-nav-height);
+		}
+	}
+</style>

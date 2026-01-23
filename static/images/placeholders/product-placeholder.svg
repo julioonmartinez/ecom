@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect fill="#1a1a1a" width="800" height="600"/>
+  <rect fill="#2d2d2d" x="250" y="200" width="300" height="200" rx="20"/>
+  <text fill="#6b6b6b" font-family="system-ui" font-size="48" text-anchor="middle" x="400" y="310">🥩</text>
+  <text fill="#6b6b6b" font-family="system-ui" font-size="14" text-anchor="middle" x="400" y="350">Imagen del producto</text>
+</svg>
