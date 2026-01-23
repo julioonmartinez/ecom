@@ -1,0 +1,126 @@
+<!--
+  Catalog Page
+  Product catalog with filters and grid display.
+-->
+<script lang="ts">
+	import { page } from '$app/stores';
+	import { goto } from '$app/navigation';
+	import ProductGrid from '$lib/presentation/components/product/ProductGrid.svelte';
+	import ProductFilters from '$lib/presentation/components/product/ProductFilters.svelte';
+	import { products, getProductsByCategory, getProductsByTag } from '$lib/data/products';
+	import type { Product, CategoryId } from '$lib/domain/entities/Product';
+
+	// Get filter from URL params
+	let selectedCategory = $derived<CategoryId | null>(
+		($page.url.searchParams.get('categoria') as CategoryId) || null
+	);
+	let selectedTag = $derived<string | null>($page.url.searchParams.get('tag') || null);
+
+	// Filter products based on selection
+	let filteredProducts = $derived(() => {
+		let result = products;
+
+		if (selectedCategory) {
+			result = getProductsByCategory(selectedCategory);
+		}
+
+		if (selectedTag) {
+			result = result.filter((p) => p.tags.includes(selectedTag!));
+		}
+
+		return result;
+	});
+
+	function handleCategoryChange(category: CategoryId | null) {
+		const url = new URL($page.url);
+		if (category) {
+			url.searchParams.set('categoria', category);
+		} else {
+			url.searchParams.delete('categoria');
+		}
+		goto(url.toString(), { replaceState: true, noScroll: true });
+	}
+
+	function handleTagChange(tag: string | null) {
+		const url = new URL($page.url);
+		if (tag) {
+			url.searchParams.set('tag', tag);
+		} else {
+			url.searchParams.delete('tag');
+		}
+		goto(url.toString(), { replaceState: true, noScroll: true });
+	}
+
+	function handleAddToCart(product: Product) {
+		// TODO: Implement cart functionality
+		console.log('Add to cart:', product.name);
+	}
+</script>
+
+<svelte:head>
+	<title>Catálogo | La Nutria - Cortes Selectos</title>
+	<meta
+		name="description"
+		content="Explora nuestro catálogo de cortes selectos: res, cerdo, aves y más. Calidad premium en Zamora, Michoacán."
+	/>
+</svelte:head>
+
+<div class="catalog-page">
+	<div class="container">
+		<!-- Page Header -->
+		<header class="page-header">
+			<h1 class="page-title">Nuestro Catálogo</h1>
+			<p class="page-subtitle">Selecciona entre nuestra variedad de cortes premium</p>
+		</header>
+
+		<!-- Filters -->
+		<ProductFilters
+			{selectedCategory}
+			{selectedTag}
+			productCount={filteredProducts().length}
+			onCategoryChange={handleCategoryChange}
+			onTagChange={handleTagChange}
+		/>
+
+		<!-- Product Grid -->
+		<ProductGrid products={filteredProducts()} onAddToCart={handleAddToCart} />
+	</div>
+</div>
+
+<style>
+	.catalog-page {
+		padding-top: calc(var(--header-height) + var(--space-6));
+		min-height: 100vh;
+	}
+
+	.container {
+		max-width: var(--container-xl);
+		margin: 0 auto;
+		padding: 0 var(--space-4) var(--space-8);
+	}
+
+	.page-header {
+		text-align: center;
+		margin-bottom: var(--space-8);
+	}
+
+	.page-title {
+		font-family: var(--font-display);
+		font-size: var(--text-3xl);
+		font-weight: var(--font-bold);
+		color: var(--color-white);
+		margin: 0 0 var(--space-3);
+	}
+
+	@media (min-width: 768px) {
+		.page-title {
+			font-size: var(--text-4xl);
+		}
+	}
+
+	.page-subtitle {
+		font-size: var(--text-lg);
+		color: var(--color-gray-300);
+		margin: 0;
+	}
+</style>
