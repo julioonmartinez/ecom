@@ -11,11 +11,12 @@
 	import Header from '$lib/presentation/components/layout/Header.svelte';
 	import Footer from '$lib/presentation/components/layout/Footer.svelte';
 	import MobileNav from '$lib/presentation/components/layout/MobileNav.svelte';
+	import { cart } from '$lib/presentation/stores/cartStore.svelte';
 
 	let { children } = $props();
 
-	// Cart count - will be connected to store later
-	let cartCount = $state(0);
+	// Cart count from store
+	let cartCount = $derived(cart.totalItems);
 
 	// Mobile menu state
 	let menuOpen = $state(false);

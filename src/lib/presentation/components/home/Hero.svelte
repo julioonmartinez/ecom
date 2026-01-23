@@ -56,7 +56,7 @@
 		</div>
 
 		<!-- Scroll indicator -->
-		<div class="scroll-indicator animate-fadeInUp stagger-5">
+		<!-- <div class="scroll-indicator animate-fadeInUp stagger-5">
 			<span class="scroll-text">Descubre más</span>
 			<div class="scroll-arrow">
 				<svg
@@ -73,7 +73,7 @@
 					<path d="M12 5v14M19 12l-7 7-7-7" />
 				</svg>
 			</div>
-		</div>
+		</div> -->
 	</div>
 </section>
 

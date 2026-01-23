@@ -8,14 +8,14 @@
 	import Button from '$lib/presentation/components/common/Button.svelte';
 	import { getFeaturedProducts } from '$lib/data/products';
 	import { categories } from '$lib/data/categories';
+	import { cart } from '$lib/presentation/stores/cartStore.svelte';
 	import type { Product } from '$lib/domain/entities/Product';
 
 	// Get featured products
 	const featuredProducts = getFeaturedProducts();
 
 	function handleAddToCart(product: Product) {
-		// TODO: Implement cart functionality
-		console.log('Add to cart:', product.name);
+		cart.addItem(product, 500); // Add 500g by default
 	}
 </script>
 
@@ -90,7 +90,7 @@
 			<h2 class="whatsapp-title">¿Listo para Ordenar?</h2>
 			<p class="whatsapp-text">Envíanos tu pedido por WhatsApp y te lo preparamos fresco</p>
 			<a
-				href="https://wa.me/524411234567?text=¡Hola! Me gustaría hacer un pedido."
+				href="https://wa.me/3513472054?text=¡Hola! Me gustaría hacer un pedido."
 				class="whatsapp-button"
 				target="_blank"
 				rel="noopener noreferrer"

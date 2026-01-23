@@ -45,20 +45,20 @@
 
 	function handleError() {
 		error = true;
+		loaded = true; // Still mark as loaded to hide placeholder
 	}
 </script>
 
 <div class="image-container {className}" style="aspect-ratio: {aspectRatio};" class:rounded>
 	<!-- Placeholder (shown until image loads) -->
-	{#if !loaded}
-		<img
-			src={placeholder}
-			alt=""
-			class="placeholder-image"
-			style="object-fit: {objectFit};"
-			aria-hidden="true"
-		/>
-	{/if}
+	<img
+		src={placeholder}
+		alt=""
+		class="placeholder-image"
+		class:hidden={loaded}
+		style="object-fit: {objectFit};"
+		aria-hidden="true"
+	/>
 
 	<!-- Main image -->
 	<img
@@ -69,8 +69,6 @@
 		style="object-fit: {objectFit};"
 		onload={handleLoad}
 		onerror={handleError}
-		loading="lazy"
-		decoding="async"
 	/>
 </div>
 
@@ -93,13 +91,21 @@
 		height: 100%;
 		filter: blur(10px);
 		transform: scale(1.1);
+		transition: opacity 0.3s ease;
+	}
+
+	.placeholder-image.hidden {
+		opacity: 0;
+		pointer-events: none;
 	}
 
 	.main-image {
+		position: absolute;
+		inset: 0;
 		width: 100%;
 		height: 100%;
 		opacity: 0;
-		transition: opacity var(--transition-slow);
+		transition: opacity 0.5s ease;
 	}
 
 	.main-image.loaded {

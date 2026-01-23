@@ -8,6 +8,7 @@
 	import ProductGrid from '$lib/presentation/components/product/ProductGrid.svelte';
 	import ProductFilters from '$lib/presentation/components/product/ProductFilters.svelte';
 	import { products, getProductsByCategory, getProductsByTag } from '$lib/data/products';
+	import { cart } from '$lib/presentation/stores/cartStore.svelte';
 	import type { Product, CategoryId } from '$lib/domain/entities/Product';
 
 	// Get filter from URL params
@@ -17,7 +18,7 @@
 	let selectedTag = $derived<string | null>($page.url.searchParams.get('tag') || null);
 
 	// Filter products based on selection
-	let filteredProducts = $derived(() => {
+	let filteredProducts = $derived.by(() => {
 		let result = products;
 
 		if (selectedCategory) {
@@ -52,8 +53,7 @@
 	}
 
 	function handleAddToCart(product: Product) {
-		// TODO: Implement cart functionality
-		console.log('Add to cart:', product.name);
+		cart.addItem(product, 500); // Add 500g by default
 	}
 </script>
 
@@ -77,13 +77,13 @@
 		<ProductFilters
 			{selectedCategory}
 			{selectedTag}
-			productCount={filteredProducts().length}
+			productCount={filteredProducts.length}
 			onCategoryChange={handleCategoryChange}
 			onTagChange={handleTagChange}
 		/>
 
 		<!-- Product Grid -->
-		<ProductGrid products={filteredProducts()} onAddToCart={handleAddToCart} />
+		<ProductGrid products={filteredProducts} onAddToCart={handleAddToCart} />
 	</div>
 </div>
 
