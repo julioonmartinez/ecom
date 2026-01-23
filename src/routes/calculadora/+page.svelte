@@ -32,7 +32,7 @@
 	let totalGuests = $derived(men + women + children);
 
 	// Can proceed to next step?
-	let canProceed = $derived(() => {
+	let canProceed = $derived.by(() => {
 		switch (currentStep) {
 			case 1:
 				return totalGuests > 0;
@@ -158,7 +158,7 @@
 					<div></div>
 				{/if}
 
-				<Button variant="primary" size="lg" disabled={!canProceed()} onclick={nextStep}>
+				<Button variant="primary" size="lg" disabled={!canProceed} onclick={nextStep}>
 					{currentStep === 2 ? '🔥 Calcular' : 'Siguiente →'}
 				</Button>
 			</div>
