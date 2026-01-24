@@ -6,6 +6,7 @@
 
 | Skill | Path | Trigger |
 |-------|------|---------|
+| **SvelteKit** | `/skills/SvelteKit/SKILL.md` | Files in `/src/routes` or `/src/lib/presentation` |
 | **TechStack** | `/skills/TechStack/SKILL.md` | Technology decisions, dependencies |
 | **CodeStyle** | `/skills/CodeStyle/SKILL.md` | Writing components, CSS, TypeScript |
 | **GitWorkflow** | `/skills/GitWorkflow/SKILL.md` | Commits, branches, PRs |

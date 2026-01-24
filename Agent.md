@@ -141,3 +141,20 @@ Context: /src/lib/presentation/Agent.md
 Skill: /skills/CodeStyle/SKILL.md
 Success: Component renders product with image, name, price, CTA
 ```
+
+
+
+<!-- SKILLS-AUTO-INJECT-START -->
+
+## 🎯 Auto-Loaded Skills
+
+> These skills are automatically associated with this layer.
+> Injected by `sync.sh` - Do not edit manually.
+
+| Skill | Location | Trigger |
+|-------|----------|---------|
+| **GitWorkflow** | `/skills/GitWorkflow/SKILL.md` | Manual activation |
+| **TechStack** | `/skills/TechStack/SKILL.md` | Manual activation |
+| **CodeStyle** | `/skills/CodeStyle/SKILL.md` | Manual activation |
+
+<!-- SKILLS-AUTO-INJECT-END -->

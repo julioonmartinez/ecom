@@ -166,3 +166,16 @@ button, a, [role="button"] {
 - [ ] English comments
 - [ ] Spanish UI text
 - [ ] Scoped styles (no :global unless necessary)
+
+<!-- SKILLS-AUTO-INJECT-START -->
+
+## 🎯 Auto-Loaded Skills
+
+> These skills are automatically associated with this layer.
+> Injected by `sync.sh` - Do not edit manually.
+
+| Skill | Location | Trigger |
+|-------|----------|---------|
+| **SvelteKit & Svelte 5** | `/skills/SvelteKit/SKILL.md` | When editing files in /src/routes or /src/lib/presentation |
+
+<!-- SKILLS-AUTO-INJECT-END -->
