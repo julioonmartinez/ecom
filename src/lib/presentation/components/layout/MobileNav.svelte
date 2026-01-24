@@ -2,9 +2,15 @@
   MobileNav.svelte
   Bottom navigation bar for mobile devices.
   Fixed at the bottom with main navigation actions.
+  
+  Design System: Dark Mode + Bento Grid Style
+  - No emojis, SVG icons only (lucide-svelte)
+  - Subtle navigation, gold accent on active state
+  - Touch targets minimum 48px
 -->
 <script lang="ts">
 	import { page } from '$app/stores';
+	import { Home, ShoppingBag, Flame, MapPin, ShoppingCart } from 'lucide-svelte';
 
 	interface Props {
 		/** Number of items in cart */
@@ -13,13 +19,13 @@
 
 	let { cartCount = 0 }: Props = $props();
 
-	// Navigation items
+	// Navigation items with lucide-svelte icon components
 	const navItems = [
-		{ href: '/', label: 'Inicio', icon: '🏠' },
-		{ href: '/catalogo', label: 'Tienda', icon: '📦' },
-		{ href: '/calculadora', label: 'Calcular', icon: '🔥' },
-		{ href: '/contacto', label: 'Ubicación', icon: '📍' },
-		{ href: '/carrito', label: 'Carrito', icon: '🛒', showBadge: true }
+		{ href: '/', label: 'Inicio', icon: Home },
+		{ href: '/catalogo', label: 'Tienda', icon: ShoppingBag },
+		{ href: '/calculadora', label: 'Calcular', icon: Flame },
+		{ href: '/contacto', label: 'Ubicación', icon: MapPin },
+		{ href: '/carrito', label: 'Carrito', icon: ShoppingCart, showBadge: true }
 	];
 
 	// Check if current path matches
@@ -33,14 +39,10 @@
 
 <nav class="mobile-nav" aria-label="Navegación móvil">
 	{#each navItems as item}
-		<a
-			href={item.href}
-			class="nav-item"
-			class:active={isActive(item.href, $page.url.pathname)}
-			aria-current={isActive(item.href, $page.url.pathname) ? 'page' : undefined}
-		>
+		{@const active = isActive(item.href, $page.url.pathname)}
+		<a href={item.href} class="nav-item" class:active aria-current={active ? 'page' : undefined}>
 			<span class="nav-icon">
-				{item.icon}
+				<item.icon size={22} strokeWidth={active ? 2 : 1.5} />
 				{#if item.showBadge && cartCount > 0}
 					<span class="badge">{cartCount}</span>
 				{/if}
@@ -56,16 +58,17 @@
 		bottom: 0;
 		left: 0;
 		right: 0;
-		z-index: var(--z-fixed);
-		height: var(--mobile-nav-height);
-		background-color: rgba(0, 0, 0, 0.95);
-		backdrop-filter: blur(12px);
-		-webkit-backdrop-filter: blur(12px);
-		border-top: 1px solid var(--color-gray-800);
+		z-index: 100;
+		height: var(--mobile-nav-height, 72px);
+		background-color: rgba(15, 15, 15, 0.95);
+		backdrop-filter: blur(16px);
+		-webkit-backdrop-filter: blur(16px);
+		border-top: 1px solid rgba(255, 255, 255, 0.05);
 		display: flex;
 		justify-content: space-around;
 		align-items: center;
-		padding: 0 var(--space-2);
+		padding: 0 0.5rem;
+		padding-bottom: env(safe-area-inset-bottom);
 	}
 
 	/* Hide on desktop */
@@ -80,50 +83,65 @@
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		gap: var(--space-1);
-		padding: var(--space-2);
-		color: var(--color-gray-400);
+		gap: 0.25rem;
+		padding: 0.5rem 0.25rem;
+		flex: 1;
+		min-height: 48px;
+		color: var(--color-text-muted, #6b7280);
 		text-decoration: none;
-		transition: color var(--transition-fast);
-		min-width: 60px;
+		transition: color 0.2s ease;
+		-webkit-tap-highlight-color: transparent;
 	}
 
-	.nav-item:hover,
+	.nav-item:hover {
+		color: var(--color-text-secondary, #9ca3af);
+	}
+
 	.nav-item.active {
-		color: var(--color-white);
+		color: var(--color-gold, #d4a574);
+	}
+
+	.nav-icon {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		transition: transform 0.2s ease;
 	}
 
 	.nav-item.active .nav-icon {
 		transform: scale(1.1);
 	}
 
-	.nav-icon {
-		font-size: var(--text-xl);
-		position: relative;
-		transition: transform var(--transition-fast);
-	}
-
 	.nav-label {
-		font-family: var(--font-body);
-		font-size: var(--text-xs);
-		font-weight: var(--font-medium);
+		font-family: var(--font-body, 'Inter', sans-serif);
+		font-size: 0.6875rem;
+		font-weight: 500;
+		letter-spacing: 0.01em;
 	}
 
 	.badge {
 		position: absolute;
-		top: -4px;
-		right: -8px;
-		min-width: 16px;
-		height: 16px;
-		padding: 0 4px;
-		background-color: var(--color-primary);
-		color: var(--color-white);
-		font-family: var(--font-body);
-		font-size: 10px;
-		font-weight: var(--font-bold);
-		border-radius: var(--radius-full);
+		top: -6px;
+		right: -10px;
+		min-width: 18px;
+		height: 18px;
+		padding: 0 5px;
+		background-color: var(--color-primary, #c41e3a);
+		color: white;
+		font-family: var(--font-mono, 'JetBrains Mono', monospace);
+		font-size: 0.625rem;
+		font-weight: 600;
+		border-radius: 9999px;
 		display: flex;
 		align-items: center;
 		justify-content: center;
+	}
+
+	/* Reduced motion */
+	@media (prefers-reduced-motion: reduce) {
+		.nav-icon {
+			transition: none;
+		}
 	}
 </style>

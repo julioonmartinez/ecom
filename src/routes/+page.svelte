@@ -1,6 +1,12 @@
 <!--
   Home Page
   Main landing page with Hero and Featured Products.
+  
+  Design System: Dark Mode + Bento Grid Style
+  - No emojis, SVG icons only (lucide-svelte)
+  - 60-30-10 color ratio
+  - Outfit for headings, Inter for body
+  - Glassmorphism effects
 -->
 <script lang="ts">
 	import Hero from '$lib/presentation/components/home/Hero.svelte';
@@ -11,16 +17,32 @@
 	import { cart } from '$lib/presentation/stores/cartStore.svelte';
 	import type { Product } from '$lib/domain/entities/Product';
 
+	// Import category icons from lucide-svelte
+	import { Beef, Ham, Bird, Salad, Package, Flame, ArrowRight, MessageCircle } from 'lucide-svelte';
+
 	// Get featured products
 	const featuredProducts = getFeaturedProducts();
 
 	function handleAddToCart(product: Product) {
 		cart.addItem(product, 500); // Add 500g by default
 	}
+
+	// Map icon names to components
+	const iconMap: Record<string, typeof Beef> = {
+		Beef,
+		Ham,
+		Bird,
+		Salad,
+		Package
+	};
 </script>
 
 <svelte:head>
 	<title>La Nutria | Cortes Selectos - Zamora, Michoacán</title>
+	<meta
+		name="description"
+		content="La mejor carne de Zamora. Cortes selectos de res, cerdo y aves. Calcula tu parrillada perfecta con nuestra calculadora inteligente."
+	/>
 </svelte:head>
 
 <!-- Hero Section -->
@@ -43,12 +65,15 @@
 		</div>
 
 		<div class="section-cta">
-			<Button href="/catalogo" variant="outline" size="lg">Ver Todo el Catálogo</Button>
+			<Button href="/catalogo" variant="outline" size="lg">
+				<span>Ver Todo el Catálogo</span>
+				<ArrowRight size={18} strokeWidth={2} />
+			</Button>
 		</div>
 	</div>
 </section>
 
-<!-- Categories Section -->
+<!-- Categories Section (Bento Grid) -->
 <section class="section categories-section">
 	<div class="container">
 		<header class="section-header">
@@ -56,10 +81,15 @@
 			<p class="section-subtitle">Encuentra exactamente lo que buscas para tu próxima comida</p>
 		</header>
 
-		<div class="categories-grid">
+		<div class="bento-grid">
 			{#each categories as category (category.id)}
+				{@const IconComponent = iconMap[category.icon]}
 				<a href="/catalogo?categoria={category.slug}" class="category-card">
-					<span class="category-icon">{category.icon}</span>
+					<div class="category-icon-wrapper">
+						{#if IconComponent}
+							<IconComponent size={32} strokeWidth={1.5} />
+						{/if}
+					</div>
 					<h3 class="category-name">{category.name}</h3>
 					<p class="category-description">{category.description}</p>
 				</a>
@@ -71,100 +101,92 @@
 <!-- Calculator CTA Section -->
 <section class="section calculator-cta">
 	<div class="container">
-		<div class="cta-content">
-			<span class="cta-icon">🔥</span>
+		<div class="cta-card">
+			<div class="cta-icon-wrapper">
+				<Flame size={48} strokeWidth={1.5} />
+			</div>
 			<h2 class="cta-title">¿Planeando una Parrillada?</h2>
 			<p class="cta-text">
 				Usa nuestra calculadora inteligente para saber exactamente cuánta carne necesitas. ¡Sin
 				desperdicios, sin quedarte corto!
 			</p>
-			<Button href="/calculadora" variant="primary" size="lg">Calcular Mi Parrillada</Button>
+			<Button href="/calculadora" variant="primary" size="lg">
+				<Flame size={20} strokeWidth={2} />
+				<span>Calcular Mi Parrillada</span>
+			</Button>
 		</div>
 	</div>
 </section>
 
 <!-- WhatsApp CTA -->
-<section class="section whatsapp-cta">
+<section class="section whatsapp-section">
 	<div class="container">
-		<div class="whatsapp-content">
+		<div class="whatsapp-card">
 			<h2 class="whatsapp-title">¿Listo para Ordenar?</h2>
 			<p class="whatsapp-text">Envíanos tu pedido por WhatsApp y te lo preparamos fresco</p>
 			<a
-				href="https://wa.me/3513472054?text=¡Hola! Me gustaría hacer un pedido."
+				href="https://wa.me/3513470978?text=¡Hola! Me gustaría hacer un pedido."
 				class="whatsapp-button"
 				target="_blank"
 				rel="noopener noreferrer"
 			>
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					width="24"
-					height="24"
-					viewBox="0 0 24 24"
-					fill="currentColor"
-				>
-					<path
-						d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
-					/>
-				</svg>
-				Ordenar por WhatsApp
+				<MessageCircle size={22} strokeWidth={2} />
+				<span>Ordenar por WhatsApp</span>
 			</a>
 		</div>
 	</div>
 </section>
 
 <style>
-	/* Sections */
+	/* Base Sections */
 	.section {
-		padding: var(--space-9) 0;
+		padding: 5rem 0;
 	}
 
 	.container {
-		max-width: var(--container-xl);
+		max-width: 1280px;
 		margin: 0 auto;
-		padding: 0 var(--space-4);
+		padding: 0 1.5rem;
 	}
 
 	/* Section Headers */
 	.section-header {
 		text-align: center;
-		margin-bottom: var(--space-8);
+		margin-bottom: 3rem;
 	}
 
 	.section-title {
-		font-family: var(--font-display);
-		font-size: var(--text-3xl);
-		font-weight: var(--font-bold);
-		color: var(--color-white);
-		margin-bottom: var(--space-3);
-	}
-
-	@media (min-width: 768px) {
-		.section-title {
-			font-size: var(--text-4xl);
-		}
+		font-family: var(--font-heading, 'Outfit', sans-serif);
+		font-size: clamp(1.75rem, 4vw, 2.5rem);
+		font-weight: 700;
+		color: var(--color-text-primary, #f5f5f5);
+		margin: 0 0 0.75rem;
+		letter-spacing: -0.02em;
 	}
 
 	.section-subtitle {
-		font-size: var(--text-lg);
-		color: var(--color-gray-300);
-		max-width: 600px;
+		font-family: var(--font-body, 'Inter', sans-serif);
+		font-size: 1.0625rem;
+		color: var(--color-text-secondary, #9ca3af);
+		max-width: 550px;
 		margin: 0 auto;
+		line-height: 1.6;
 	}
 
 	.section-cta {
 		text-align: center;
-		margin-top: var(--space-8);
+		margin-top: 3rem;
 	}
 
 	/* Featured Section */
 	.featured-section {
-		background-color: var(--color-black);
+		background-color: var(--color-canvas, #0f0f0f);
 	}
 
 	.products-grid {
 		display: grid;
 		grid-template-columns: repeat(1, 1fr);
-		gap: var(--space-5);
+		gap: 1.5rem;
 	}
 
 	@media (min-width: 640px) {
@@ -185,25 +207,26 @@
 		}
 	}
 
-	/* Categories Section */
+	/* Categories Section - Bento Grid */
 	.categories-section {
-		background-color: var(--color-charcoal);
+		background-color: var(--color-canvas-elevated, #141414);
 	}
 
-	.categories-grid {
+	.bento-grid {
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
-		gap: var(--space-4);
+		gap: 1rem;
 	}
 
 	@media (min-width: 768px) {
-		.categories-grid {
+		.bento-grid {
 			grid-template-columns: repeat(3, 1fr);
+			gap: 1.25rem;
 		}
 	}
 
 	@media (min-width: 1024px) {
-		.categories-grid {
+		.bento-grid {
 			grid-template-columns: repeat(5, 1fr);
 		}
 	}
@@ -213,37 +236,48 @@
 		flex-direction: column;
 		align-items: center;
 		text-align: center;
-		padding: var(--space-5);
-		background-color: var(--color-gray-900);
-		border-radius: var(--radius-xl);
+		padding: 2rem 1.5rem;
+		background: var(--color-surface, #1f2937);
+		border-radius: 1.5rem;
 		text-decoration: none;
+		border: 1px solid rgba(255, 255, 255, 0.04);
 		transition:
-			transform var(--transition-fast),
-			background-color var(--transition-fast);
+			transform 0.2s ease,
+			background-color 0.2s ease,
+			box-shadow 0.2s ease;
 	}
 
 	.category-card:hover {
 		transform: translateY(-4px);
-		background-color: var(--color-gray-800);
+		background: var(--color-surface-hover, #374151);
+		box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
 	}
 
-	.category-icon {
-		font-size: 48px;
-		margin-bottom: var(--space-3);
+	.category-icon-wrapper {
+		width: 64px;
+		height: 64px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: var(--color-surface-glass, rgba(255, 255, 255, 0.05));
+		border-radius: 1rem;
+		margin-bottom: 1rem;
+		color: var(--color-gold, #d4a574);
 	}
 
 	.category-name {
-		font-family: var(--font-display);
-		font-size: var(--text-lg);
-		font-weight: var(--font-bold);
-		color: var(--color-white);
-		margin: 0 0 var(--space-2);
+		font-family: var(--font-heading, 'Outfit', sans-serif);
+		font-size: 1.125rem;
+		font-weight: 600;
+		color: var(--color-text-primary, #f5f5f5);
+		margin: 0 0 0.5rem;
 	}
 
 	.category-description {
-		font-size: var(--text-sm);
-		color: var(--color-gray-400);
+		font-size: 0.8125rem;
+		color: var(--color-text-muted, #6b7280);
 		margin: 0;
+		line-height: 1.5;
 		display: none;
 	}
 
@@ -255,78 +289,109 @@
 
 	/* Calculator CTA */
 	.calculator-cta {
-		background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-black) 100%);
+		background: linear-gradient(
+			135deg,
+			rgba(196, 30, 58, 0.15) 0%,
+			var(--color-canvas, #0f0f0f) 100%
+		);
 	}
 
-	.cta-content {
+	.cta-card {
 		text-align: center;
 		max-width: 600px;
 		margin: 0 auto;
+		padding: 3rem 2rem;
+		background: var(--color-surface-glass, rgba(31, 41, 55, 0.5));
+		backdrop-filter: blur(12px);
+		-webkit-backdrop-filter: blur(12px);
+		border-radius: 2rem;
+		border: 1px solid rgba(255, 255, 255, 0.06);
 	}
 
-	.cta-icon {
-		font-size: 64px;
-		display: block;
-		margin-bottom: var(--space-4);
+	.cta-icon-wrapper {
+		width: 80px;
+		height: 80px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin: 0 auto 1.5rem;
+		background: linear-gradient(135deg, var(--color-primary, #c41e3a) 0%, #991b2e 100%);
+		border-radius: 1.5rem;
+		color: white;
 	}
 
 	.cta-title {
-		font-family: var(--font-display);
-		font-size: var(--text-3xl);
-		font-weight: var(--font-bold);
-		color: var(--color-white);
-		margin: 0 0 var(--space-4);
+		font-family: var(--font-heading, 'Outfit', sans-serif);
+		font-size: clamp(1.5rem, 4vw, 2rem);
+		font-weight: 700;
+		color: var(--color-text-primary, #f5f5f5);
+		margin: 0 0 1rem;
+		letter-spacing: -0.02em;
 	}
 
 	.cta-text {
-		font-size: var(--text-lg);
-		color: var(--color-gray-200);
-		margin: 0 0 var(--space-6);
+		font-family: var(--font-body, 'Inter', sans-serif);
+		font-size: 1.0625rem;
+		color: var(--color-text-secondary, #9ca3af);
+		margin: 0 0 2rem;
+		line-height: 1.6;
 	}
 
 	/* WhatsApp CTA */
-	.whatsapp-cta {
-		background-color: var(--color-black);
-		padding: var(--space-7) 0;
+	.whatsapp-section {
+		background-color: var(--color-canvas, #0f0f0f);
+		padding: 3.5rem 0;
 	}
 
-	.whatsapp-content {
+	.whatsapp-card {
 		text-align: center;
 	}
 
 	.whatsapp-title {
-		font-family: var(--font-display);
-		font-size: var(--text-2xl);
-		font-weight: var(--font-bold);
-		color: var(--color-white);
-		margin: 0 0 var(--space-2);
+		font-family: var(--font-heading, 'Outfit', sans-serif);
+		font-size: 1.5rem;
+		font-weight: 700;
+		color: var(--color-text-primary, #f5f5f5);
+		margin: 0 0 0.5rem;
 	}
 
 	.whatsapp-text {
-		color: var(--color-gray-300);
-		margin: 0 0 var(--space-5);
+		font-family: var(--font-body, 'Inter', sans-serif);
+		color: var(--color-text-secondary, #9ca3af);
+		margin: 0 0 1.5rem;
 	}
 
 	.whatsapp-button {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--space-2);
-		padding: var(--space-4) var(--space-6);
+		gap: 0.5rem;
+		padding: 0.875rem 1.75rem;
 		background-color: #25d366;
-		color: var(--color-white);
-		font-family: var(--font-display);
-		font-weight: var(--font-bold);
-		font-size: var(--text-lg);
-		border-radius: var(--radius-lg);
+		color: white;
+		font-family: var(--font-heading, 'Outfit', sans-serif);
+		font-weight: 600;
+		font-size: 1rem;
+		border-radius: 0.75rem;
 		text-decoration: none;
 		transition:
-			transform var(--transition-fast),
-			box-shadow var(--transition-fast);
+			transform 0.15s ease,
+			box-shadow 0.2s ease;
 	}
 
 	.whatsapp-button:hover {
-		transform: translateY(-2px);
-		box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
-		color: var(--color-white);
+		transform: scale(1.05);
+		box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+	}
+
+	.whatsapp-button:active {
+		transform: scale(0.98);
+	}
+
+	/* Reduced motion */
+	@media (prefers-reduced-motion: reduce) {
+		.category-card,
+		.whatsapp-button {
+			transition: none;
+		}
 	}
 </style>

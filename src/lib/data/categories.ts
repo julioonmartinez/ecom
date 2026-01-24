@@ -1,6 +1,8 @@
 /**
  * Mock Categories Data
  * Static category data for Phase 1 MVP.
+ * 
+ * Design System: Uses lucide-svelte icon names instead of emojis
  *
  * @module data/categories
  */
@@ -11,13 +13,14 @@ import type { CategoryId } from '$lib/domain/entities/Product';
 /**
  * All product categories.
  * Ordered by display priority.
+ * Uses lucide-svelte icon names for consistent SVG iconography.
  */
 export const categories: Category[] = [
     {
         id: 'beef',
         name: 'Res',
         description: 'Cortes premium de res para parrilla y cocina',
-        icon: '🥩',
+        icon: 'Beef',  // lucide-svelte icon name
         slug: 'res',
         order: 1
     },
@@ -25,7 +28,7 @@ export const categories: Category[] = [
         id: 'pork',
         name: 'Cerdo',
         description: 'Selección de cortes de cerdo de primera',
-        icon: '🐷',
+        icon: 'Ham',  // lucide-svelte icon name
         slug: 'cerdo',
         order: 2
     },
@@ -33,7 +36,7 @@ export const categories: Category[] = [
         id: 'poultry',
         name: 'Aves',
         description: 'Pollo y aves frescas de granja',
-        icon: '🍗',
+        icon: 'Bird',  // lucide-svelte icon name
         slug: 'aves',
         order: 3
     },
@@ -41,7 +44,7 @@ export const categories: Category[] = [
         id: 'addons',
         name: 'Complementos',
         description: 'Todo para completar tu parrillada',
-        icon: '🧅',
+        icon: 'Salad',  // lucide-svelte icon name
         slug: 'complementos',
         order: 4
     },
@@ -49,7 +52,7 @@ export const categories: Category[] = [
         id: 'packs',
         name: 'Paquetes',
         description: 'Combos especiales listos para tu evento',
-        icon: '📦',
+        icon: 'Package',  // lucide-svelte icon name
         slug: 'paquetes',
         order: 5
     }

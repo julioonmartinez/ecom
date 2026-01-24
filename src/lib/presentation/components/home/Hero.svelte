@@ -2,8 +2,15 @@
   Hero.svelte
   Full-screen hero section with background, headline, and CTAs.
   Designed for maximum impact on first visit.
+  
+  Design System: Dark Mode + Bento Grid Style
+  - No emojis, SVG icons only (lucide-svelte)
+  - 60-30-10 color ratio
+  - Outfit for headings, JetBrains Mono for accent numbers
+  - Glassmorphism effects
 -->
 <script lang="ts">
+	import { Flame, ChevronDown, ShoppingBag } from 'lucide-svelte';
 	import Button from '$lib/presentation/components/common/Button.svelte';
 
 	interface Props {
@@ -23,11 +30,13 @@
 	<!-- Background with overlay -->
 	<div class="hero-background">
 		<div class="hero-overlay"></div>
-		<!-- Animated fire particles -->
-		<div class="fire-particles" aria-hidden="true">
-			<span class="particle"></span>
-			<span class="particle"></span>
-			<span class="particle"></span>
+		<!-- Animated ember particles -->
+		<div class="ember-particles" aria-hidden="true">
+			<span class="ember"></span>
+			<span class="ember"></span>
+			<span class="ember"></span>
+			<span class="ember"></span>
+			<span class="ember"></span>
 		</div>
 	</div>
 
@@ -35,7 +44,9 @@
 	<div class="hero-content">
 		<!-- Logo/Brand -->
 		<div class="hero-brand animate-fadeInUp stagger-1">
-			<span class="brand-icon">🦦</span>
+			<div class="brand-logo">
+				<img src="/images/logo.svg" alt="La Nutria" class="logo-img" />
+			</div>
 			<span class="brand-name">La Nutria</span>
 		</div>
 
@@ -51,27 +62,21 @@
 
 		<!-- CTAs -->
 		<div class="hero-ctas animate-fadeInUp stagger-4">
-			<Button href="/calculadora" variant="primary" size="lg">🔥 Calcular Mi Parrillada</Button>
-			<Button href="/catalogo" variant="outline" size="lg">Ver Catálogo</Button>
+			<Button href="/calculadora" variant="primary" size="lg">
+				<Flame size={20} strokeWidth={2} />
+				<span>Calcular Mi Parrillada</span>
+			</Button>
+			<Button href="/catalogo" variant="outline" size="lg">
+				<ShoppingBag size={20} strokeWidth={1.5} />
+				<span>Ver Catálogo</span>
+			</Button>
 		</div>
 
 		<!-- Scroll indicator -->
 		<!-- <div class="scroll-indicator animate-fadeInUp stagger-5">
 			<span class="scroll-text">Descubre más</span>
 			<div class="scroll-arrow">
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					width="24"
-					height="24"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-				>
-					<path d="M12 5v14M19 12l-7 7-7-7" />
-				</svg>
+				<ChevronDown size={24} strokeWidth={1.5} />
 			</div>
 		</div> -->
 	</div>
@@ -85,158 +90,192 @@
 		align-items: center;
 		justify-content: center;
 		overflow: hidden;
+		background: var(--color-canvas, #0f0f0f);
 	}
 
-	/* Background */
+	/* Background - Full bleed with gradient overlay */
 	.hero-background {
 		position: absolute;
 		inset: 0;
-		background:
-			linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 100%),
-			url('/images/placeholders/hero-placeholder.webp') center/cover no-repeat;
-		background-color: var(--color-black);
+		background: url('/images/placeholders/hero-placeholder.webp') center/cover no-repeat;
+		background-color: var(--color-canvas, #0f0f0f);
 	}
 
+	/* Gradient overlay for text readability */
 	.hero-overlay {
 		position: absolute;
 		inset: 0;
 		background: linear-gradient(
-			135deg,
-			rgba(180, 2, 12, 0.2) 0%,
-			transparent 50%,
-			rgba(212, 168, 83, 0.1) 100%
+			180deg,
+			rgba(15, 15, 15, 0.4) 0%,
+			rgba(15, 15, 15, 0.7) 50%,
+			rgba(15, 15, 15, 0.95) 100%
 		);
 	}
 
-	/* Fire particles animation */
-	.fire-particles {
+	/* Ember particles animation - subtle premium effect */
+	.ember-particles {
 		position: absolute;
-		bottom: 20%;
+		bottom: 30%;
 		left: 50%;
 		transform: translateX(-50%);
+		width: 200px;
+		height: 100px;
 	}
 
-	.particle {
+	.ember {
 		position: absolute;
-		width: 8px;
-		height: 8px;
-		background: var(--color-gold);
+		width: 6px;
+		height: 6px;
+		background: var(--color-gold, #d4a574);
 		border-radius: 50%;
 		opacity: 0;
-		animation: float-up 3s ease-in-out infinite;
+		filter: blur(1px);
+		animation: float-ember 4s ease-in-out infinite;
 	}
 
-	.particle:nth-child(1) {
-		left: -20px;
+	.ember:nth-child(1) {
+		left: 20%;
 		animation-delay: 0s;
 	}
-
-	.particle:nth-child(2) {
-		left: 0;
-		animation-delay: 1s;
+	.ember:nth-child(2) {
+		left: 35%;
+		animation-delay: 0.8s;
+	}
+	.ember:nth-child(3) {
+		left: 50%;
+		animation-delay: 1.6s;
+	}
+	.ember:nth-child(4) {
+		left: 65%;
+		animation-delay: 2.4s;
+	}
+	.ember:nth-child(5) {
+		left: 80%;
+		animation-delay: 3.2s;
 	}
 
-	.particle:nth-child(3) {
-		left: 20px;
-		animation-delay: 2s;
-	}
-
-	@keyframes float-up {
+	@keyframes float-ember {
 		0% {
 			opacity: 0;
 			transform: translateY(0) scale(1);
 		}
-		20% {
-			opacity: 1;
+		15% {
+			opacity: 0.8;
 		}
 		100% {
 			opacity: 0;
-			transform: translateY(-100px) scale(0);
+			transform: translateY(-120px) scale(0.3);
 		}
 	}
 
-	/* Content */
+	/* Content container with glass effect */
 	.hero-content {
 		position: relative;
 		z-index: 1;
-		max-width: var(--container-lg);
-		padding: var(--space-4);
+		max-width: 900px;
+		padding: var(--space-lg, 2rem);
 		text-align: center;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: var(--space-5);
+		gap: var(--space-lg, 2rem);
 	}
 
-	/* Brand */
+	/* Brand section */
 	.hero-brand {
 		display: flex;
 		align-items: center;
-		gap: var(--space-3);
+		gap: var(--space-md, 1rem);
 	}
 
-	.brand-icon {
-		font-size: var(--text-5xl);
+	.brand-logo {
+		width: 56px;
+		height: 56px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: var(--color-surface-glass, rgba(31, 41, 55, 0.7));
+		backdrop-filter: blur(8px);
+		-webkit-backdrop-filter: blur(8px);
+		border-radius: 1rem;
+		border: 1px solid rgba(255, 255, 255, 0.08);
+	}
+
+	.logo-img {
+		width: 36px;
+		height: 36px;
+		object-fit: contain;
 	}
 
 	.brand-name {
-		font-family: var(--font-display);
-		font-size: var(--text-3xl);
-		font-weight: var(--font-bold);
-		color: var(--color-white);
-		letter-spacing: var(--tracking-tight);
+		font-family: var(--font-heading, 'Outfit', sans-serif);
+		font-size: 1.75rem;
+		font-weight: 700;
+		color: var(--color-text-primary, #f5f5f5);
+		letter-spacing: -0.02em;
 	}
 
 	@media (min-width: 768px) {
-		.brand-icon {
-			font-size: 80px;
+		.brand-logo {
+			width: 72px;
+			height: 72px;
 		}
+
+		.logo-img {
+			width: 48px;
+			height: 48px;
+		}
+
 		.brand-name {
-			font-size: var(--text-4xl);
+			font-size: 2.25rem;
 		}
 	}
 
-	/* Headline */
+	/* Headline - Using Outfit, heavy weight */
 	.hero-headline {
-		font-family: var(--font-display);
-		font-size: var(--text-3xl);
-		font-weight: var(--font-extrabold);
-		color: var(--color-white);
-		line-height: var(--leading-tight);
+		font-family: var(--font-heading, 'Outfit', sans-serif);
+		font-size: clamp(2rem, 5vw, 3.5rem);
+		font-weight: 800;
+		color: var(--color-text-primary, #f5f5f5);
+		line-height: 1.1;
 		max-width: 800px;
 		margin: 0;
-		text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
-	}
-
-	@media (min-width: 768px) {
-		.hero-headline {
-			font-size: var(--text-5xl);
-		}
+		letter-spacing: -0.03em;
 	}
 
 	/* Subheadline */
 	.hero-subheadline {
-		font-family: var(--font-accent);
-		font-style: italic;
-		font-size: var(--text-lg);
-		color: var(--color-gold);
+		font-family: var(--font-body, 'Inter', sans-serif);
+		font-size: clamp(1rem, 2.5vw, 1.25rem);
+		font-weight: 400;
+		color: var(--color-gold, #d4a574);
 		max-width: 600px;
 		margin: 0;
+		line-height: 1.6;
 	}
 
-	@media (min-width: 768px) {
-		.hero-subheadline {
-			font-size: var(--text-xl);
-		}
-	}
-
-	/* CTAs */
+	/* CTAs - Glass container */
 	.hero-ctas {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-3);
+		gap: var(--space-sm, 0.75rem);
 		width: 100%;
 		max-width: 400px;
+		padding: var(--space-md, 1rem);
+		background: var(--color-surface-glass, rgba(31, 41, 55, 0.5));
+		backdrop-filter: blur(12px);
+		-webkit-backdrop-filter: blur(12px);
+		border-radius: 1.5rem;
+		border: 1px solid rgba(255, 255, 255, 0.06);
+	}
+
+	.hero-ctas :global(button),
+	.hero-ctas :global(a) {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
 	}
 
 	@media (min-width: 640px) {
@@ -244,27 +283,35 @@
 			flex-direction: row;
 			max-width: none;
 			width: auto;
+			padding: var(--space-sm, 0.75rem);
 		}
 	}
 
 	/* Scroll Indicator */
 	.scroll-indicator {
 		position: absolute;
-		bottom: var(--space-8);
+		bottom: var(--space-xl, 3rem);
 		left: 50%;
 		transform: translateX(-50%);
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: var(--space-2);
-		color: var(--color-gray-300);
-		opacity: 0.7;
+		gap: var(--space-xs, 0.5rem);
+		color: var(--color-text-muted, #6b7280);
+		cursor: pointer;
+		transition: color 0.2s ease;
+	}
+
+	.scroll-indicator:hover {
+		color: var(--color-gold, #d4a574);
 	}
 
 	.scroll-text {
-		font-size: var(--text-sm);
+		font-family: var(--font-body, 'Inter', sans-serif);
+		font-size: 0.75rem;
 		text-transform: uppercase;
-		letter-spacing: var(--tracking-wider);
+		letter-spacing: 0.1em;
+		font-weight: 500;
 	}
 
 	.scroll-arrow {
@@ -277,20 +324,20 @@
 			transform: translateY(0);
 		}
 		50% {
-			transform: translateY(8px);
+			transform: translateY(6px);
 		}
 	}
 
 	/* Animation states */
 	.animate-fadeInUp {
 		opacity: 0;
-		animation: fadeInUp 0.8s ease-out forwards;
+		animation: fadeInUp 0.7s ease-out forwards;
 	}
 
 	@keyframes fadeInUp {
 		from {
 			opacity: 0;
-			transform: translateY(30px);
+			transform: translateY(24px);
 		}
 		to {
 			opacity: 1;
@@ -298,19 +345,36 @@
 		}
 	}
 
+	/* Staggered delays */
 	.stagger-1 {
 		animation-delay: 0.1s;
 	}
 	.stagger-2 {
-		animation-delay: 0.3s;
+		animation-delay: 0.25s;
 	}
 	.stagger-3 {
-		animation-delay: 0.5s;
+		animation-delay: 0.4s;
 	}
 	.stagger-4 {
-		animation-delay: 0.7s;
+		animation-delay: 0.55s;
 	}
 	.stagger-5 {
-		animation-delay: 0.9s;
+		animation-delay: 0.7s;
+	}
+
+	/* Reduced motion support */
+	@media (prefers-reduced-motion: reduce) {
+		.animate-fadeInUp {
+			animation: none;
+			opacity: 1;
+		}
+
+		.ember {
+			animation: none;
+		}
+
+		.scroll-arrow {
+			animation: none;
+		}
 	}
 </style>
