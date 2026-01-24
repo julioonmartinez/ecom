@@ -167,6 +167,7 @@ button, a, [role="button"] {
 - [ ] Spanish UI text
 - [ ] Scoped styles (no :global unless necessary)
 
+
 <!-- SKILLS-AUTO-INJECT-START -->
 
 ## 🎯 Auto-Loaded Skills
@@ -177,5 +178,6 @@ button, a, [role="button"] {
 | Skill | Location | Trigger |
 |-------|----------|---------|
 | **SvelteKit & Svelte 5** | `/skills/SvelteKit/SKILL.md` | When editing files in /src/routes or /src/lib/presentation |
+| **UX Patterns** | `/skills/UXPatterns/SKILL.md` | When designing user flows, creating interactive components, or implementing animations |
 
 <!-- SKILLS-AUTO-INJECT-END -->

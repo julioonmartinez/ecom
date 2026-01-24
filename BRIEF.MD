@@ -192,4 +192,4 @@ Pre-curated boxes for recurring purchases:
 
 **Business**: La Nutria - Select Meats Boutique  
 **Location**: Zamora, Michoacán, México  
-**WhatsApp**: [To be configured]
+**WhatsApp**: 3513470978

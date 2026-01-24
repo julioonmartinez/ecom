@@ -144,6 +144,7 @@ Success: Component renders product with image, name, price, CTA
 
 
 
+
 <!-- SKILLS-AUTO-INJECT-START -->
 
 ## 🎯 Auto-Loaded Skills
