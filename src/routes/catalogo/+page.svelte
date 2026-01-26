@@ -1,6 +1,10 @@
 <!--
   Catalog Page
   Product catalog with filters and grid display.
+  
+  Design System: Dark Mode + Bento Grid Style
+  - Canvas background
+  - Outfit for headings
 -->
 <script lang="ts">
 	import { page } from '$app/stores';
@@ -89,38 +93,36 @@
 
 <style>
 	.catalog-page {
-		padding-top: calc(var(--header-height) + var(--space-6));
+		padding-top: calc(var(--header-height) + 1.5rem);
+		padding-bottom: 6rem;
 		min-height: 100vh;
+		background: var(--color-canvas);
 	}
 
 	.container {
-		max-width: var(--container-xl);
+		max-width: 1280px;
 		margin: 0 auto;
-		padding: 0 var(--space-4) var(--space-8);
+		padding: 0 1.5rem;
 	}
 
 	.page-header {
 		text-align: center;
-		margin-bottom: var(--space-8);
+		margin-bottom: 2rem;
 	}
 
 	.page-title {
-		font-family: var(--font-display);
-		font-size: var(--text-3xl);
-		font-weight: var(--font-bold);
-		color: var(--color-white);
-		margin: 0 0 var(--space-3);
-	}
-
-	@media (min-width: 768px) {
-		.page-title {
-			font-size: var(--text-4xl);
-		}
+		font-family: var(--font-heading);
+		font-size: clamp(1.75rem, 5vw, 2.5rem);
+		font-weight: 700;
+		color: var(--color-text-primary);
+		margin: 0 0 0.5rem;
+		letter-spacing: -0.02em;
 	}
 
 	.page-subtitle {
-		font-size: var(--text-lg);
-		color: var(--color-gray-300);
+		font-family: var(--font-body);
+		font-size: 1rem;
+		color: var(--color-text-secondary);
 		margin: 0;
 	}
 </style>

@@ -51,29 +51,28 @@ auto_invoke: "Load this skill when working on user interactions, navigation, for
 
 > **Important**: Never use absolute black `#000000`. Rich blacks are easier on the eyes and look more elegant.
 
-### CSS Variables Implementation
+### CSS Variables (Already Defined in `variables.css`)
+
+> **Note**: These variables are already defined in `src/lib/styles/variables.css`. Use them directly without fallback values.
 
 ```css
-:root {
-  /* 60% - Canvas/Background */
-  --color-canvas: #0f0f0f;
-  --color-canvas-elevated: #141414;
-  
-  /* 30% - Containers */
-  --color-surface: #1f2937;
-  --color-surface-hover: #374151;
-  --color-surface-glass: rgba(31, 41, 55, 0.7);
-  
-  /* 10% - Accents (ONLY for CTAs and prices) */
-  --color-primary: #c41e3a;    /* Carmine Red */
-  --color-gold: #d4a574;       /* Premium Gold */
-  --color-accent-text: #f5f5f5;
-  
-  /* Neutrals */
-  --color-text-primary: #f5f5f5;
-  --color-text-secondary: #9ca3af;
-  --color-text-muted: #6b7280;
-}
+/* 60% - Canvas/Background */
+--color-canvas          /* Rich Black #0f0f0f */
+--color-canvas-elevated /* Elevated #141414 */
+
+/* 30% - Containers */
+--color-surface         /* Dark Gray #1f2937 */
+--color-surface-hover   /* Hover state #374151 */
+--color-surface-glass   /* Glassmorphism rgba(31, 41, 55, 0.7) */
+
+/* 10% - Accents (ONLY for CTAs and prices) */
+--color-primary         /* Nutria Red #b4020c */
+--color-gold            /* Premium Gold #d4a574 */
+
+/* Text Semantic */
+--color-text-primary    /* Main text #f5f5f5 */
+--color-text-secondary  /* Secondary #9ca3af */
+--color-text-muted      /* Muted #6b7280 */
 ```
 
 ### Accent Usage Rules

@@ -1,10 +1,28 @@
 <!--
   Contact Page
   Location, hours, and contact information with WhatsApp integration.
+  
+  Design System: Dark Mode + Bento Grid Style
+  - No emojis, SVG icons only (lucide-svelte)
+  - Surface layer for cards
+  - Bento Grid layout
 -->
 <script lang="ts">
+	import {
+		MapPin,
+		Clock,
+		MessageCircle,
+		Zap,
+		ShoppingCart,
+		Package,
+		Coins,
+		Flame,
+		Map,
+		ExternalLink
+	} from 'lucide-svelte';
+
 	// WhatsApp configuration - easy to update
-	const WHATSAPP_NUMBER = '524411234567';
+	const WHATSAPP_NUMBER = '523513470978';
 	const BUSINESS_NAME = 'La Nutria - Cortes Selectos';
 	const ADDRESS = 'Av. Principal #123, Centro, Zamora, Michoacán';
 
@@ -12,6 +30,27 @@
 		{ day: 'Lunes a Viernes', hours: '8:00 AM - 8:00 PM' },
 		{ day: 'Sábado', hours: '8:00 AM - 8:00 PM' },
 		{ day: 'Domingo', hours: '8:00 AM - 2:00 PM' }
+	];
+
+	const quickActions = [
+		{
+			message: 'Hola, quiero hacer un pedido',
+			label: 'Hacer un pedido',
+			icon: ShoppingCart,
+			external: true
+		},
+		{
+			message: 'Hola, quiero saber sobre la disponibilidad de productos',
+			label: 'Consultar disponibilidad',
+			icon: Package,
+			external: true
+		},
+		{
+			message: 'Hola, quiero información sobre precios al mayoreo',
+			label: 'Precios al mayoreo',
+			icon: Coins,
+			external: true
+		}
 	];
 
 	function getWhatsAppLink(message: string = ''): string {
@@ -38,19 +77,21 @@
 			</p>
 		</header>
 
-		<!-- Content Grid -->
-		<div class="contact-grid">
-			<!-- Map/Location Card -->
-			<div class="contact-card map-card">
+		<!-- Contact Bento Grid -->
+		<div class="bento-grid">
+			<!-- Map/Location Card (Large) -->
+			<div class="bento-card bento-large">
 				<div class="card-header">
-					<span class="card-icon">📍</span>
+					<div class="card-icon-wrapper">
+						<MapPin size={20} strokeWidth={1.5} />
+					</div>
 					<h2 class="card-title">Ubicación</h2>
 				</div>
 
 				<!-- Map Placeholder -->
 				<div class="map-container">
 					<div class="map-placeholder">
-						<span class="map-icon">🗺️</span>
+						<Map size={40} strokeWidth={1} />
 						<p>Mapa interactivo</p>
 						<a
 							href="https://maps.google.com/?q=Zamora,Michoacán"
@@ -58,7 +99,8 @@
 							rel="noopener noreferrer"
 							class="map-link"
 						>
-							Abrir en Google Maps
+							<span>Abrir en Google Maps</span>
+							<ExternalLink size={14} strokeWidth={2} />
 						</a>
 					</div>
 				</div>
@@ -68,85 +110,68 @@
 				</div>
 			</div>
 
-			<!-- Info Cards -->
-			<div class="info-cards">
-				<!-- Hours Card -->
-				<div class="contact-card">
-					<div class="card-header">
-						<span class="card-icon">🕐</span>
-						<h2 class="card-title">Horarios</h2>
+			<!-- Hours Card -->
+			<div class="bento-card">
+				<div class="card-header">
+					<div class="card-icon-wrapper">
+						<Clock size={20} strokeWidth={1.5} />
 					</div>
-					<div class="hours-list">
-						{#each businessHours as schedule}
-							<div class="hours-row">
-								<span class="hours-day">{schedule.day}</span>
-								<span class="hours-time">{schedule.hours}</span>
-							</div>
-						{/each}
-					</div>
+					<h2 class="card-title">Horarios</h2>
 				</div>
+				<div class="hours-list">
+					{#each businessHours as schedule}
+						<div class="hours-row">
+							<span class="hours-day">{schedule.day}</span>
+							<span class="hours-time">{schedule.hours}</span>
+						</div>
+					{/each}
+				</div>
+			</div>
 
-				<!-- WhatsApp Card -->
-				<div class="contact-card whatsapp-card">
-					<div class="card-header">
-						<span class="card-icon">💬</span>
-						<h2 class="card-title">WhatsApp</h2>
+			<!-- WhatsApp Card -->
+			<div class="bento-card whatsapp-card">
+				<div class="card-header">
+					<div class="card-icon-wrapper whatsapp">
+						<MessageCircle size={20} strokeWidth={1.5} />
 					</div>
-					<p class="card-text">La forma más rápida de contactarnos y hacer tus pedidos.</p>
-					<a
-						href={getWhatsAppLink()}
-						class="whatsapp-button"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						<svg
-							xmlns="http://www.w3.org/2000/svg"
-							width="24"
-							height="24"
-							viewBox="0 0 24 24"
-							fill="currentColor"
+					<h2 class="card-title">WhatsApp</h2>
+				</div>
+				<p class="card-text">La forma más rápida de contactarnos y hacer tus pedidos.</p>
+				<a
+					href={getWhatsAppLink()}
+					class="whatsapp-button"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					<MessageCircle size={20} strokeWidth={2} />
+					<span>Enviar Mensaje</span>
+				</a>
+			</div>
+
+			<!-- Quick Actions Card -->
+			<div class="bento-card">
+				<div class="card-header">
+					<div class="card-icon-wrapper accent">
+						<Zap size={20} strokeWidth={1.5} />
+					</div>
+					<h2 class="card-title">Acciones Rápidas</h2>
+				</div>
+				<div class="quick-actions">
+					{#each quickActions as action}
+						<a
+							href={getWhatsAppLink(action.message)}
+							class="quick-action"
+							target="_blank"
+							rel="noopener noreferrer"
 						>
-							<path
-								d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
-							/>
-						</svg>
-						Enviar Mensaje
+							<action.icon size={16} strokeWidth={2} />
+							<span>{action.label}</span>
+						</a>
+					{/each}
+					<a href="/calculadora" class="quick-action calculator">
+						<Flame size={16} strokeWidth={2} />
+						<span>Calcular mi parrillada</span>
 					</a>
-				</div>
-
-				<!-- Quick Actions -->
-				<div class="contact-card">
-					<div class="card-header">
-						<span class="card-icon">⚡</span>
-						<h2 class="card-title">Acciones Rápidas</h2>
-					</div>
-					<div class="quick-actions">
-						<a
-							href={getWhatsAppLink('Hola, quiero hacer un pedido')}
-							class="quick-action"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							🛒 Hacer un pedido
-						</a>
-						<a
-							href={getWhatsAppLink('Hola, quiero saber sobre la disponibilidad de productos')}
-							class="quick-action"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							📦 Consultar disponibilidad
-						</a>
-						<a
-							href={getWhatsAppLink('Hola, quiero información sobre precios al mayoreo')}
-							class="quick-action"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							💰 Precios al mayoreo
-						</a>
-						<a href="/calculadora" class="quick-action calculator"> 🔥 Calcular mi parrillada </a>
-					</div>
 				</div>
 			</div>
 		</div>
@@ -189,147 +214,173 @@
 
 <style>
 	.contact-page {
-		padding-top: calc(var(--header-height) + var(--space-6));
+		padding-top: calc(var(--header-height) + 1.5rem);
+		padding-bottom: 6rem;
 		min-height: 100vh;
+		background: var(--color-canvas);
 	}
 
 	.container {
-		max-width: var(--container-xl);
+		max-width: 1280px;
 		margin: 0 auto;
-		padding: 0 var(--space-4) var(--space-8);
+		padding: 0 1.5rem;
 	}
 
 	/* Page Header */
 	.page-header {
 		text-align: center;
-		margin-bottom: var(--space-8);
+		margin-bottom: 2.5rem;
 	}
 
 	.page-title {
-		font-family: var(--font-display);
-		font-size: var(--text-3xl);
-		font-weight: var(--font-bold);
-		color: var(--color-white);
-		margin: 0 0 var(--space-3);
-	}
-
-	@media (min-width: 768px) {
-		.page-title {
-			font-size: var(--text-4xl);
-		}
+		font-family: var(--font-heading);
+		font-size: clamp(1.75rem, 5vw, 2.5rem);
+		font-weight: 700;
+		color: var(--color-text-primary);
+		margin: 0 0 0.5rem;
+		letter-spacing: -0.02em;
 	}
 
 	.page-subtitle {
-		font-size: var(--text-lg);
-		color: var(--color-gray-300);
+		font-family: var(--font-body);
+		font-size: 1rem;
+		color: var(--color-text-secondary);
 		margin: 0;
 	}
 
-	/* Contact Grid */
-	.contact-grid {
+	/* Bento Grid */
+	.bento-grid {
 		display: grid;
 		grid-template-columns: 1fr;
-		gap: var(--space-5);
+		gap: 1rem;
 	}
 
-	@media (min-width: 1024px) {
-		.contact-grid {
-			grid-template-columns: 1fr 1fr;
+	@media (min-width: 768px) {
+		.bento-grid {
+			grid-template-columns: repeat(2, 1fr);
 		}
 	}
 
-	/* Contact Card */
-	.contact-card {
-		background-color: var(--color-charcoal);
-		border-radius: var(--radius-xl);
-		padding: var(--space-5);
+	@media (min-width: 1024px) {
+		.bento-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.bento-large {
+			grid-row: span 2;
+		}
+	}
+
+	/* Bento Card */
+	.bento-card {
+		background: var(--color-surface);
+		border-radius: 1.5rem;
+		border: 1px solid var(--color-border);
+		padding: 1.5rem;
 	}
 
 	.card-header {
 		display: flex;
 		align-items: center;
-		gap: var(--space-3);
-		margin-bottom: var(--space-4);
+		gap: 0.75rem;
+		margin-bottom: 1rem;
 	}
 
-	.card-icon {
-		font-size: var(--text-2xl);
+	.card-icon-wrapper {
+		width: 40px;
+		height: 40px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: var(--color-surface-glass);
+		border-radius: 0.75rem;
+		color: var(--color-gold);
+	}
+
+	.card-icon-wrapper.whatsapp {
+		background: rgba(37, 211, 102, 0.15);
+		color: #25d366;
+	}
+
+	.card-icon-wrapper.accent {
+		background: rgba(180, 2, 12, 0.15);
+		color: var(--color-primary);
 	}
 
 	.card-title {
-		font-family: var(--font-display);
-		font-size: var(--text-xl);
-		font-weight: var(--font-bold);
-		color: var(--color-white);
+		font-family: var(--font-heading);
+		font-size: 1.125rem;
+		font-weight: 700;
+		color: var(--color-text-primary);
 		margin: 0;
 	}
 
 	.card-text {
-		color: var(--color-gray-300);
-		margin: 0 0 var(--space-4);
+		font-family: var(--font-body);
+		font-size: 0.9375rem;
+		color: var(--color-text-secondary);
+		margin: 0 0 1rem;
+		line-height: 1.5;
 	}
 
 	/* Map Card */
-	.map-card {
-		height: 100%;
-	}
-
 	.map-container {
-		margin-bottom: var(--space-4);
+		margin-bottom: 1rem;
 	}
 
 	.map-placeholder {
-		aspect-ratio: 16 / 9;
-		background-color: var(--color-gray-800);
-		border-radius: var(--radius-lg);
+		aspect-ratio: 16 / 10;
+		background: var(--color-canvas-elevated);
+		border-radius: 1rem;
+		border: 1px solid var(--color-border);
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		gap: var(--space-2);
-	}
-
-	.map-icon {
-		font-size: 48px;
+		gap: 0.5rem;
+		color: var(--color-text-muted);
 	}
 
 	.map-placeholder p {
-		color: var(--color-gray-400);
+		font-size: 0.875rem;
 		margin: 0;
 	}
 
 	.map-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
 		color: var(--color-primary);
-		font-weight: var(--font-medium);
-		text-decoration: underline;
+		font-weight: 500;
+		font-size: 0.875rem;
+		text-decoration: none;
+		transition: color 0.15s ease;
+	}
+
+	.map-link:hover {
+		color: var(--color-primary-light);
 	}
 
 	.address-text {
-		font-size: var(--text-lg);
-		color: var(--color-white);
+		font-family: var(--font-body);
+		font-size: 1rem;
+		color: var(--color-text-primary);
 		margin: 0;
-		line-height: var(--leading-relaxed);
-	}
-
-	/* Info Cards */
-	.info-cards {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-5);
+		line-height: 1.6;
 	}
 
 	/* Hours */
 	.hours-list {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-2);
+		gap: 0.25rem;
 	}
 
 	.hours-row {
 		display: flex;
 		justify-content: space-between;
-		padding: var(--space-2) 0;
-		border-bottom: 1px solid var(--color-gray-800);
+		padding: 0.625rem 0;
+		border-bottom: 1px solid var(--color-border);
 	}
 
 	.hours-row:last-child {
@@ -337,12 +388,17 @@
 	}
 
 	.hours-day {
-		color: var(--color-gray-200);
+		font-family: var(--font-body);
+		font-size: 0.9375rem;
+		color: var(--color-text-secondary);
 	}
 
 	.hours-time {
+		font-family: var(--font-mono);
+		font-size: 0.875rem;
 		color: var(--color-gold);
-		font-weight: var(--font-medium);
+		font-weight: 500;
+		font-feature-settings: 'tnum';
 	}
 
 	/* WhatsApp Button */
@@ -350,78 +406,89 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		gap: var(--space-2);
-		padding: var(--space-4);
-		background-color: #25d366;
-		color: var(--color-white);
-		font-weight: var(--font-bold);
-		font-size: var(--text-lg);
-		border-radius: var(--radius-lg);
+		gap: 0.5rem;
+		padding: 0.875rem 1.5rem;
+		background: #25d366;
+		color: white;
+		font-family: var(--font-heading);
+		font-weight: 600;
+		font-size: 1rem;
+		border-radius: 0.75rem;
 		text-decoration: none;
 		transition:
-			transform var(--transition-fast),
-			box-shadow var(--transition-fast);
+			transform 0.15s ease,
+			box-shadow 0.2s ease;
 	}
 
 	.whatsapp-button:hover {
-		transform: translateY(-2px);
-		box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
-		color: var(--color-white);
+		transform: scale(1.03);
+		box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
 	}
 
 	/* Quick Actions */
 	.quick-actions {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-2);
+		gap: 0.5rem;
 	}
 
 	.quick-action {
-		display: block;
-		padding: var(--space-3) var(--space-4);
-		background-color: var(--color-gray-800);
-		color: var(--color-gray-200);
-		border-radius: var(--radius-md);
+		display: flex;
+		align-items: center;
+		gap: 0.625rem;
+		padding: 0.75rem 1rem;
+		background: var(--color-canvas-elevated);
+		color: var(--color-text-secondary);
+		border-radius: 0.75rem;
+		border: 1px solid var(--color-border);
 		text-decoration: none;
+		font-family: var(--font-body);
+		font-size: 0.875rem;
+		font-weight: 500;
 		transition:
-			background-color var(--transition-fast),
-			color var(--transition-fast);
+			background-color 0.15s ease,
+			color 0.15s ease,
+			transform 0.15s ease;
 	}
 
 	.quick-action:hover {
-		background-color: var(--color-gray-700);
-		color: var(--color-white);
+		background: var(--color-surface-hover);
+		color: var(--color-text-primary);
+		transform: translateX(4px);
 	}
 
 	.quick-action.calculator {
-		background-color: var(--color-primary);
-		color: var(--color-white);
+		background: var(--color-primary);
+		color: white;
+		border-color: var(--color-primary);
 	}
 
 	.quick-action.calculator:hover {
-		background-color: var(--color-primary-dark);
+		background: var(--color-primary-dark);
+		transform: scale(1.02);
 	}
 
 	/* FAQ Section */
 	.faq-section {
-		margin-top: var(--space-9);
-		padding-top: var(--space-8);
-		border-top: 1px solid var(--color-gray-800);
+		margin-top: 4rem;
+		padding-top: 3rem;
+		border-top: 1px solid var(--color-border);
 	}
 
 	.faq-title {
-		font-family: var(--font-display);
-		font-size: var(--text-2xl);
-		font-weight: var(--font-bold);
-		color: var(--color-white);
+		font-family: var(--font-heading);
+		font-size: 1.5rem;
+		font-weight: 700;
+		color: var(--color-text-primary);
 		text-align: center;
-		margin: 0 0 var(--space-6);
+		margin: 0 0 2rem;
+		letter-spacing: -0.02em;
 	}
 
 	.faq-grid {
 		display: grid;
 		grid-template-columns: 1fr;
-		gap: var(--space-4);
+		gap: 1rem;
 	}
 
 	@media (min-width: 768px) {
@@ -431,23 +498,33 @@
 	}
 
 	.faq-item {
-		padding: var(--space-4);
-		background-color: var(--color-charcoal);
-		border-radius: var(--radius-lg);
+		padding: 1.25rem;
+		background: var(--color-surface);
+		border-radius: 1rem;
+		border: 1px solid var(--color-border);
 	}
 
 	.faq-question {
-		font-family: var(--font-display);
-		font-size: var(--text-base);
-		font-weight: var(--font-semibold);
-		color: var(--color-white);
-		margin: 0 0 var(--space-2);
+		font-family: var(--font-heading);
+		font-size: 0.9375rem;
+		font-weight: 600;
+		color: var(--color-text-primary);
+		margin: 0 0 0.5rem;
 	}
 
 	.faq-answer {
-		font-size: var(--text-sm);
-		color: var(--color-gray-300);
-		line-height: var(--leading-relaxed);
+		font-family: var(--font-body);
+		font-size: 0.8125rem;
+		color: var(--color-text-secondary);
+		line-height: 1.6;
 		margin: 0;
+	}
+
+	/* Reduced motion */
+	@media (prefers-reduced-motion: reduce) {
+		.whatsapp-button,
+		.quick-action {
+			transition: none;
+		}
 	}
 </style>

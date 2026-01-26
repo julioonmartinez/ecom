@@ -1,10 +1,16 @@
 <!--
   ProductFilters.svelte
   Category and tag filters for the product catalog.
+  
+  Design System: Dark Mode + Bento Grid Style
+  - No emojis, SVG icons only (lucide-svelte)
+  - Surface layer for container
+  - Chip-style filters with scale hover
 -->
 <script lang="ts">
 	import type { CategoryId } from '$lib/domain/entities/Product';
 	import { categories } from '$lib/data/categories';
+	import { Flame, Star, Coins, Beef, Egg, Grid3X3 } from 'lucide-svelte';
 
 	interface Props {
 		/** Currently selected category */
@@ -27,13 +33,22 @@
 		onTagChange
 	}: Props = $props();
 
-	// Available quick tags
+	// Category icon mapping (from lucide-svelte)
+	const categoryIconMap: Record<string, typeof Beef> = {
+		Beef,
+		Ham: Beef, // Using Beef as fallback
+		Bird: Beef, // Using Beef as fallback
+		Salad: Beef, // Using Beef as fallback
+		Package: Grid3X3
+	};
+
+	// Available quick tags with icons
 	const quickTags = [
-		{ id: 'popular', label: '🔥 Popular' },
-		{ id: 'premium', label: '⭐ Premium' },
-		{ id: 'economico', label: '💰 Económico' },
-		{ id: 'parrilla', label: '🍖 Parrilla' },
-		{ id: 'desayuno', label: '🍳 Desayuno' }
+		{ id: 'popular', label: 'Popular', icon: Flame },
+		{ id: 'premium', label: 'Premium', icon: Star },
+		{ id: 'economico', label: 'Económico', icon: Coins },
+		{ id: 'parrilla', label: 'Parrilla', icon: Beef },
+		{ id: 'desayuno', label: 'Desayuno', icon: Egg }
 	];
 
 	function handleCategoryClick(categoryId: CategoryId | null) {
@@ -55,16 +70,18 @@
 				class:active={selectedCategory === null}
 				onclick={() => handleCategoryClick(null)}
 			>
-				Todas
+				<Grid3X3 size={14} strokeWidth={2} />
+				<span>Todas</span>
 			</button>
 			{#each categories as category (category.id)}
+				{@const IconComponent = categoryIconMap[category.icon] || Beef}
 				<button
 					class="filter-chip"
 					class:active={selectedCategory === category.id}
 					onclick={() => handleCategoryClick(category.id)}
 				>
-					{category.icon}
-					{category.name}
+					<IconComponent size={14} strokeWidth={2} />
+					<span>{category.name}</span>
 				</button>
 			{/each}
 		</div>
@@ -80,7 +97,8 @@
 					class:active={selectedTag === tag.id}
 					onclick={() => handleTagClick(selectedTag === tag.id ? null : tag.id)}
 				>
-					{tag.label}
+					<tag.icon size={14} strokeWidth={2} />
+					<span>{tag.label}</span>
 				</button>
 			{/each}
 		</div>
@@ -88,7 +106,8 @@
 
 	<!-- Results count -->
 	<div class="results-count">
-		<span>{productCount} producto{productCount !== 1 ? 's' : ''}</span>
+		<span class="count-number">{productCount}</span>
+		<span>producto{productCount !== 1 ? 's' : ''}</span>
 	</div>
 </div>
 
@@ -96,73 +115,97 @@
 	.filters {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-5);
-		padding: var(--space-4);
-		background-color: var(--color-charcoal);
-		border-radius: var(--radius-xl);
-		margin-bottom: var(--space-6);
+		gap: 1.25rem;
+		padding: 1.25rem;
+		background: var(--color-surface);
+		border-radius: 1.25rem;
+		border: 1px solid rgba(255, 255, 255, 0.05);
+		margin-bottom: 1.5rem;
 	}
 
 	.filter-section {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-3);
+		gap: 0.75rem;
 	}
 
 	.filter-title {
-		font-family: var(--font-display);
-		font-size: var(--text-sm);
-		font-weight: var(--font-semibold);
-		color: var(--color-gray-300);
+		font-family: var(--font-body);
+		font-size: 0.6875rem;
+		font-weight: 600;
+		color: var(--color-text-muted);
 		text-transform: uppercase;
-		letter-spacing: var(--tracking-wider);
+		letter-spacing: 0.08em;
 		margin: 0;
 	}
 
 	.filter-chips {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--space-2);
+		gap: 0.5rem;
 	}
 
 	.filter-chip {
-		padding: var(--space-2) var(--space-3);
-		background-color: var(--color-gray-800);
-		color: var(--color-gray-200);
-		border: 1px solid var(--color-gray-700);
-		border-radius: var(--radius-full);
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		padding: 0.5rem 0.875rem;
+		background: var(--color-canvas-elevated);
+		color: var(--color-text-secondary);
+		border: 1px solid rgba(255, 255, 255, 0.08);
+		border-radius: 9999px;
 		font-family: var(--font-body);
-		font-size: var(--text-sm);
-		font-weight: var(--font-medium);
+		font-size: 0.8125rem;
+		font-weight: 500;
 		cursor: pointer;
 		transition:
-			background-color var(--transition-fast),
-			color var(--transition-fast),
-			border-color var(--transition-fast);
+			background-color 0.15s ease,
+			color 0.15s ease,
+			border-color 0.15s ease,
+			transform 0.15s ease;
 		white-space: nowrap;
 	}
 
 	.filter-chip:hover {
-		background-color: var(--color-gray-700);
-		color: var(--color-white);
+		background: var(--color-surface-hover);
+		color: var(--color-text-primary);
+		transform: scale(1.02);
 	}
 
 	.filter-chip.active {
-		background-color: var(--color-primary);
-		color: var(--color-white);
+		background: var(--color-primary);
+		color: white;
 		border-color: var(--color-primary);
 	}
 
 	.filter-chip.tag.active {
-		background-color: var(--color-gold);
-		color: var(--color-black);
+		background: var(--color-gold);
+		color: var(--color-canvas);
 		border-color: var(--color-gold);
 	}
 
 	.results-count {
-		font-size: var(--text-sm);
-		color: var(--color-gray-400);
-		padding-top: var(--space-3);
-		border-top: 1px solid var(--color-gray-800);
+		display: flex;
+		align-items: center;
+		gap: 0.375rem;
+		font-family: var(--font-body);
+		font-size: 0.8125rem;
+		color: var(--color-text-muted);
+		padding-top: 0.75rem;
+		border-top: 1px solid rgba(255, 255, 255, 0.05);
+	}
+
+	.count-number {
+		font-family: var(--font-mono);
+		font-weight: 600;
+		color: var(--color-text-secondary);
+		font-feature-settings: 'tnum';
+	}
+
+	/* Reduced motion */
+	@media (prefers-reduced-motion: reduce) {
+		.filter-chip {
+			transition: none;
+		}
 	}
 </style>

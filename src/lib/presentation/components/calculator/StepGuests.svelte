@@ -1,8 +1,15 @@
 <!--
   StepGuests.svelte
   First step of the calculator wizard - Guest count input.
+  
+  Design System: Dark Mode + Bento Grid Style
+  - No emojis, SVG icons only (lucide-svelte)
+  - JetBrains Mono for numbers
+  - Surface layer for cards
 -->
 <script lang="ts">
+	import { User, Users, Baby, Minus, Plus } from 'lucide-svelte';
+
 	interface Props {
 		/** Number of men */
 		men: number;
@@ -30,6 +37,29 @@
 			onChange(field, current - 1);
 		}
 	}
+
+	// Guest types with icons
+	const guestTypes = [
+		{ field: 'men' as const, label: 'Hombres', description: '350g aprox. por persona', icon: User },
+		{
+			field: 'women' as const,
+			label: 'Mujeres',
+			description: '250g aprox. por persona',
+			icon: Users
+		},
+		{
+			field: 'children' as const,
+			label: 'Niños',
+			description: '150g aprox. por persona',
+			icon: Baby
+		}
+	];
+
+	function getCount(field: 'men' | 'women' | 'children'): number {
+		if (field === 'men') return men;
+		if (field === 'women') return women;
+		return children;
+	}
 </script>
 
 <div class="step-guests">
@@ -37,82 +67,36 @@
 	<p class="step-subtitle">Indica el número de invitados para calcular la cantidad de carne</p>
 
 	<div class="guest-inputs">
-		<!-- Men -->
-		<div class="guest-input">
-			<div class="guest-icon">👨</div>
-			<div class="guest-info">
-				<span class="guest-label">Hombres</span>
-				<span class="guest-description">350g aprox. por persona</span>
+		{#each guestTypes as guest}
+			{@const count = getCount(guest.field)}
+			<div class="guest-input">
+				<div class="guest-icon-wrapper">
+					<guest.icon size={24} strokeWidth={1.5} />
+				</div>
+				<div class="guest-info">
+					<span class="guest-label">{guest.label}</span>
+					<span class="guest-description">{guest.description}</span>
+				</div>
+				<div class="guest-controls">
+					<button
+						class="control-btn"
+						onclick={() => decrement(guest.field)}
+						disabled={count === 0}
+						aria-label="Disminuir {guest.label.toLowerCase()}"
+					>
+						<Minus size={18} strokeWidth={2} />
+					</button>
+					<span class="guest-count">{count}</span>
+					<button
+						class="control-btn"
+						onclick={() => increment(guest.field)}
+						aria-label="Aumentar {guest.label.toLowerCase()}"
+					>
+						<Plus size={18} strokeWidth={2} />
+					</button>
+				</div>
 			</div>
-			<div class="guest-controls">
-				<button
-					class="control-btn"
-					onclick={() => decrement('men')}
-					disabled={men === 0}
-					aria-label="Disminuir hombres"
-				>
-					−
-				</button>
-				<span class="guest-count">{men}</span>
-				<button class="control-btn" onclick={() => increment('men')} aria-label="Aumentar hombres">
-					+
-				</button>
-			</div>
-		</div>
-
-		<!-- Women -->
-		<div class="guest-input">
-			<div class="guest-icon">👩</div>
-			<div class="guest-info">
-				<span class="guest-label">Mujeres</span>
-				<span class="guest-description">250g aprox. por persona</span>
-			</div>
-			<div class="guest-controls">
-				<button
-					class="control-btn"
-					onclick={() => decrement('women')}
-					disabled={women === 0}
-					aria-label="Disminuir mujeres"
-				>
-					−
-				</button>
-				<span class="guest-count">{women}</span>
-				<button
-					class="control-btn"
-					onclick={() => increment('women')}
-					aria-label="Aumentar mujeres"
-				>
-					+
-				</button>
-			</div>
-		</div>
-
-		<!-- Children -->
-		<div class="guest-input">
-			<div class="guest-icon">👧</div>
-			<div class="guest-info">
-				<span class="guest-label">Niños</span>
-				<span class="guest-description">150g aprox. por persona</span>
-			</div>
-			<div class="guest-controls">
-				<button
-					class="control-btn"
-					onclick={() => decrement('children')}
-					disabled={children === 0}
-					aria-label="Disminuir niños"
-				>
-					−
-				</button>
-				<span class="guest-count">{children}</span>
-				<button
-					class="control-btn"
-					onclick={() => increment('children')}
-					aria-label="Aumentar niños"
-				>
-					+
-				</button>
-			</div>
-		</div>
+		{/each}
 	</div>
 
 	<!-- Total -->
@@ -126,21 +110,23 @@
 	.step-guests {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-6);
+		gap: 1.5rem;
 	}
 
 	.step-title {
-		font-family: var(--font-display);
-		font-size: var(--text-2xl);
-		font-weight: var(--font-bold);
-		color: var(--color-white);
+		font-family: var(--font-heading);
+		font-size: 1.375rem;
+		font-weight: 700;
+		color: var(--color-text-primary);
 		text-align: center;
 		margin: 0;
+		letter-spacing: -0.02em;
 	}
 
 	.step-subtitle {
-		font-size: var(--text-base);
-		color: var(--color-gray-300);
+		font-family: var(--font-body);
+		font-size: 0.875rem;
+		color: var(--color-text-secondary);
 		text-align: center;
 		margin: 0;
 	}
@@ -148,102 +134,160 @@
 	.guest-inputs {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-4);
+		gap: 0.625rem;
 	}
 
 	.guest-input {
 		display: flex;
 		align-items: center;
-		gap: var(--space-4);
-		padding: var(--space-4);
-		background-color: var(--color-charcoal);
-		border-radius: var(--radius-xl);
+		gap: 0.75rem;
+		padding: 0.75rem;
+		background: var(--color-canvas-elevated);
+		border-radius: 1rem;
+		border: 1px solid rgba(255, 255, 255, 0.05);
 	}
 
-	.guest-icon {
-		font-size: 40px;
+	.guest-icon-wrapper {
+		width: 40px;
+		height: 40px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: var(--color-surface-glass);
+		border-radius: 0.625rem;
+		color: var(--color-gold);
 		flex-shrink: 0;
 	}
 
 	.guest-info {
 		flex: 1;
+		min-width: 0; /* Allow text to shrink */
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-1);
+		gap: 0.125rem;
 	}
 
 	.guest-label {
-		font-family: var(--font-display);
-		font-size: var(--text-lg);
-		font-weight: var(--font-semibold);
-		color: var(--color-white);
+		font-family: var(--font-heading);
+		font-size: 0.9375rem;
+		font-weight: 600;
+		color: var(--color-text-primary);
 	}
 
 	.guest-description {
-		font-size: var(--text-sm);
-		color: var(--color-gray-400);
+		font-family: var(--font-body);
+		font-size: 0.6875rem;
+		color: var(--color-text-muted);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 
 	.guest-controls {
 		display: flex;
 		align-items: center;
-		gap: var(--space-3);
+		gap: 0.25rem;
+		flex-shrink: 0; /* Prevent controls from shrinking */
 	}
 
 	.control-btn {
-		width: 44px;
-		height: 44px;
+		width: 36px;
+		height: 36px;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		background-color: var(--color-gray-800);
-		color: var(--color-white);
-		border: 1px solid var(--color-gray-700);
-		border-radius: var(--radius-md);
-		font-size: var(--text-xl);
-		font-weight: var(--font-bold);
+		background: var(--color-surface);
+		color: var(--color-text-primary);
+		border: 1px solid rgba(255, 255, 255, 0.1);
+		border-radius: 0.5rem;
 		cursor: pointer;
-		transition: background-color var(--transition-fast);
+		transition:
+			background-color 0.15s ease,
+			transform 0.15s ease,
+			border-color 0.15s ease;
 	}
 
 	.control-btn:hover:not(:disabled) {
-		background-color: var(--color-primary);
+		background: var(--color-primary);
 		border-color: var(--color-primary);
+		transform: scale(1.05);
+	}
+
+	.control-btn:active:not(:disabled) {
+		transform: scale(0.95);
 	}
 
 	.control-btn:disabled {
-		opacity: 0.4;
+		opacity: 0.3;
 		cursor: not-allowed;
 	}
 
 	.guest-count {
-		font-family: var(--font-display);
-		font-size: var(--text-2xl);
-		font-weight: var(--font-bold);
-		color: var(--color-white);
-		min-width: 48px;
+		font-family: var(--font-mono);
+		font-size: 1.25rem;
+		font-weight: 600;
+		color: var(--color-text-primary);
+		min-width: 32px;
 		text-align: center;
+		font-feature-settings: 'tnum';
 	}
 
 	.total-guests {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		gap: var(--space-3);
-		padding: var(--space-4);
-		background-color: var(--color-gray-800);
-		border-radius: var(--radius-lg);
+		gap: 0.75rem;
+		padding: 1rem;
+		background: var(--color-surface);
+		border-radius: 1rem;
+		border: 1px solid rgba(255, 255, 255, 0.05);
 	}
 
 	.total-label {
-		font-size: var(--text-lg);
-		color: var(--color-gray-300);
+		font-family: var(--font-body);
+		font-size: 0.9375rem;
+		color: var(--color-text-secondary);
 	}
 
 	.total-count {
-		font-family: var(--font-display);
-		font-size: var(--text-3xl);
-		font-weight: var(--font-bold);
+		font-family: var(--font-mono);
+		font-size: 1.75rem;
+		font-weight: 700;
 		color: var(--color-gold);
+		font-feature-settings: 'tnum';
+	}
+
+	/* Desktop: slightly larger elements */
+	@media (min-width: 640px) {
+		.guest-input {
+			padding: 1rem;
+			gap: 1rem;
+		}
+
+		.guest-icon-wrapper {
+			width: 48px;
+			height: 48px;
+		}
+
+		.control-btn {
+			width: 40px;
+			height: 40px;
+		}
+
+		.guest-count {
+			font-size: 1.5rem;
+			min-width: 40px;
+		}
+
+		.guest-description {
+			white-space: normal;
+		}
+	}
+
+	/* Reduced motion */
+	@media (prefers-reduced-motion: reduce) {
+		.control-btn {
+			transition: none;
+		}
 	}
 </style>

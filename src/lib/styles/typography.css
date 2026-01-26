@@ -2,12 +2,12 @@
  * Typography Styles
  * La Nutria - Select Meats Boutique
  * 
- * Google Fonts: Outfit, Inter, Playfair Display
- * Import in app.html or use @import in this file.
+ * Design System: Dark Mode + Bento Grid Style
+ * Google Fonts: Outfit (headings), Inter (body), JetBrains Mono (numbers), Playfair Display (accent)
  */
 
 /* Google Fonts Import */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
 
 /* ===========================================
  * HEADING STYLES
@@ -180,13 +180,16 @@ a:hover {
 }
 
 /* ===========================================
- * PRICE STYLES
+ * PRICE & NUMBER STYLES
+ * Uses monospace font for better alignment
  * =========================================== */
 
 .price {
-    font-family: var(--font-display);
-    font-weight: var(--font-bold);
-    color: var(--color-white);
+    font-family: var(--font-mono);
+    font-weight: var(--font-semibold);
+    font-feature-settings: "tnum";
+    /* Tabular numbers */
+    color: var(--color-gold);
 }
 
 .price-large {
@@ -197,7 +200,16 @@ a:hover {
     font-family: var(--font-body);
     font-size: var(--text-sm);
     font-weight: var(--font-regular);
-    color: var(--color-gray-300);
+    color: var(--color-text-muted);
+}
+
+/* Monospace for calculator values, weights, quantities */
+.text-mono,
+.calculator-value,
+.weight {
+    font-family: var(--font-mono);
+    font-weight: var(--font-semibold);
+    font-feature-settings: "tnum";
 }
 
 /* ===========================================

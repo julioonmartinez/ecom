@@ -1,14 +1,20 @@
 <!--
   Cart Page
   Shopping cart with item list and order summary.
+  
+  Design System: Dark Mode + Bento Grid Style
+  - No emojis, SVG icons only (lucide-svelte)
+  - Surface layer for cards
+  - JetBrains Mono for numbers
 -->
 <script lang="ts">
 	import { cart } from '$lib/presentation/stores/cartStore.svelte';
 	import CartItemComponent from '$lib/presentation/components/cart/CartItem.svelte';
 	import CartSummary from '$lib/presentation/components/cart/CartSummary.svelte';
 	import Button from '$lib/presentation/components/common/Button.svelte';
+	import { ShoppingCart, ShoppingBag, Flame, ArrowRight } from 'lucide-svelte';
 
-	const WHATSAPP_NUMBER = '524411234567';
+	const WHATSAPP_NUMBER = '523513470978';
 
 	function handleQuantityChange(productId: string, quantity: number) {
 		cart.updateQuantity(productId, quantity);
@@ -45,7 +51,9 @@
 			<h1 class="page-title">Tu Carrito</h1>
 			{#if !cart.isEmpty}
 				<p class="page-subtitle">
-					{cart.totalItems} producto{cart.totalItems !== 1 ? 's' : ''} en tu carrito
+					<span class="item-count">{cart.totalItems}</span> producto{cart.totalItems !== 1
+						? 's'
+						: ''} en tu carrito
 				</p>
 			{/if}
 		</header>
@@ -53,12 +61,20 @@
 		{#if cart.isEmpty}
 			<!-- Empty State -->
 			<div class="empty-cart">
-				<span class="empty-icon">🛒</span>
+				<div class="empty-icon-wrapper">
+					<ShoppingCart size={48} strokeWidth={1} />
+				</div>
 				<h2 class="empty-title">Tu carrito está vacío</h2>
 				<p class="empty-text">Agrega productos desde nuestro catálogo para comenzar tu pedido</p>
 				<div class="empty-actions">
-					<Button href="/catalogo" variant="primary" size="lg">Ver Catálogo</Button>
-					<Button href="/calculadora" variant="outline" size="lg">🔥 Calcular Parrillada</Button>
+					<Button href="/catalogo" variant="primary" size="lg">
+						<ShoppingBag size={18} strokeWidth={2} />
+						<span>Ver Catálogo</span>
+					</Button>
+					<Button href="/calculadora" variant="outline" size="lg">
+						<Flame size={18} strokeWidth={2} />
+						<span>Calcular Parrillada</span>
+					</Button>
 				</div>
 			</div>
 		{:else}
@@ -73,6 +89,12 @@
 							onRemove={handleRemove}
 						/>
 					{/each}
+
+					<!-- Continue Shopping -->
+					<a href="/catalogo" class="continue-shopping">
+						<span>Continuar comprando</span>
+						<ArrowRight size={16} strokeWidth={2} />
+					</a>
 				</div>
 
 				<!-- Summary Sidebar -->
@@ -90,68 +112,86 @@
 
 <style>
 	.cart-page {
-		padding-top: calc(var(--header-height) + var(--space-6));
+		padding-top: calc(var(--header-height) + 1.5rem);
+		padding-bottom: 6rem;
 		min-height: 100vh;
+		background: var(--color-canvas);
 	}
 
 	.container {
-		max-width: var(--container-xl);
+		max-width: 1280px;
 		margin: 0 auto;
-		padding: 0 var(--space-4) var(--space-8);
+		padding: 0 1.5rem;
 	}
 
 	/* Header */
 	.page-header {
-		margin-bottom: var(--space-8);
+		margin-bottom: 2rem;
 	}
 
 	.page-title {
-		font-family: var(--font-display);
-		font-size: var(--text-3xl);
-		font-weight: var(--font-bold);
-		color: var(--color-white);
-		margin: 0 0 var(--space-2);
+		font-family: var(--font-heading);
+		font-size: clamp(1.75rem, 5vw, 2.25rem);
+		font-weight: 700;
+		color: var(--color-text-primary);
+		margin: 0 0 0.5rem;
+		letter-spacing: -0.02em;
 	}
 
 	.page-subtitle {
-		font-size: var(--text-lg);
-		color: var(--color-gray-300);
+		font-family: var(--font-body);
+		font-size: 1rem;
+		color: var(--color-text-secondary);
 		margin: 0;
+	}
+
+	.item-count {
+		font-family: var(--font-mono);
+		font-weight: 600;
+		color: var(--color-gold);
+		font-feature-settings: 'tnum';
 	}
 
 	/* Empty State */
 	.empty-cart {
 		text-align: center;
-		padding: var(--space-9) var(--space-4);
+		padding: 4rem 1rem;
 	}
 
-	.empty-icon {
-		font-size: 80px;
-		display: block;
-		margin-bottom: var(--space-4);
-		opacity: 0.5;
+	.empty-icon-wrapper {
+		width: 100px;
+		height: 100px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin: 0 auto 1.5rem;
+		background: var(--color-surface);
+		border-radius: 1.5rem;
+		color: var(--color-text-muted);
 	}
 
 	.empty-title {
-		font-family: var(--font-display);
-		font-size: var(--text-2xl);
-		font-weight: var(--font-bold);
-		color: var(--color-white);
-		margin: 0 0 var(--space-3);
+		font-family: var(--font-heading);
+		font-size: 1.5rem;
+		font-weight: 700;
+		color: var(--color-text-primary);
+		margin: 0 0 0.75rem;
 	}
 
 	.empty-text {
-		font-size: var(--text-lg);
-		color: var(--color-gray-400);
-		max-width: 400px;
-		margin: 0 auto var(--space-6);
+		font-family: var(--font-body);
+		font-size: 1rem;
+		color: var(--color-text-muted);
+		max-width: 360px;
+		margin: 0 auto 2rem;
+		line-height: 1.6;
 	}
 
 	.empty-actions {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-3);
-		max-width: 300px;
+		gap: 0.75rem;
+		max-width: 280px;
 		margin: 0 auto;
 	}
 
@@ -167,18 +207,44 @@
 	.cart-layout {
 		display: grid;
 		grid-template-columns: 1fr;
-		gap: var(--space-6);
+		gap: 1.5rem;
 	}
 
 	@media (min-width: 1024px) {
 		.cart-layout {
-			grid-template-columns: 1fr 350px;
+			grid-template-columns: 1fr 380px;
+			gap: 2rem;
 		}
 	}
 
 	.cart-items {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-4);
+		gap: 1rem;
+	}
+
+	/* Continue Shopping Link */
+	.continue-shopping {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		color: var(--color-text-secondary);
+		font-family: var(--font-body);
+		font-size: 0.875rem;
+		font-weight: 500;
+		text-decoration: none;
+		padding: 0.75rem 0;
+		transition: color 0.15s ease;
+	}
+
+	.continue-shopping:hover {
+		color: var(--color-gold);
+	}
+
+	/* Reduced motion */
+	@media (prefers-reduced-motion: reduce) {
+		.continue-shopping {
+			transition: none;
+		}
 	}
 </style>

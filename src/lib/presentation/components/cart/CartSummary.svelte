@@ -1,9 +1,15 @@
 <!--
   CartSummary.svelte
   Order summary with totals and checkout actions.
+  
+  Design System: Dark Mode + Bento Grid Style
+  - No emojis, SVG icons only (lucide-svelte)
+  - JetBrains Mono for numbers
+  - Surface layer for card background
 -->
 <script lang="ts">
 	import Button from '$lib/presentation/components/common/Button.svelte';
+	import { MessageCircle, Trash2, Info, ArrowLeft } from 'lucide-svelte';
 
 	interface Props {
 		/** Total number of items */
@@ -34,134 +40,172 @@
 	<div class="summary-rows">
 		<div class="summary-row">
 			<span>Productos</span>
-			<span>{totalItems}</span>
+			<span class="summary-value">{totalItems}</span>
 		</div>
 		<div class="summary-row">
 			<span>Peso Total</span>
-			<span>{formattedWeight}</span>
+			<span class="summary-value">{formattedWeight}</span>
 		</div>
 		<div class="summary-row total">
 			<span>Total</span>
-			<span>${Math.round(totalPrice).toLocaleString()} MXN</span>
+			<span class="summary-value">${Math.round(totalPrice).toLocaleString()} MXN</span>
 		</div>
 	</div>
 
 	<div class="summary-note">
+		<Info size={16} strokeWidth={1.5} />
 		<p>
-			💡 Los precios son estimados. El total final puede variar según el peso exacto de cada corte.
+			Los precios son estimados. El total final puede variar según el peso exacto de cada corte.
 		</p>
 	</div>
 
 	<div class="summary-actions">
 		<a href={whatsappLink} class="whatsapp-button" target="_blank" rel="noopener noreferrer">
-			<svg
-				xmlns="http://www.w3.org/2000/svg"
-				width="20"
-				height="20"
-				viewBox="0 0 24 24"
-				fill="currentColor"
-			>
-				<path
-					d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
-				/>
-			</svg>
-			Ordenar por WhatsApp
+			<MessageCircle size={20} strokeWidth={2} />
+			<span>Ordenar por WhatsApp</span>
 		</a>
 
-		<Button variant="outline" fullWidth onclick={onClear}>Vaciar Carrito</Button>
+		<button class="clear-button" onclick={onClear}>
+			<Trash2 size={16} strokeWidth={2} />
+			<span>Vaciar Carrito</span>
+		</button>
 	</div>
 
 	<div class="continue-shopping">
-		<a href="/catalogo">← Seguir Comprando</a>
+		<a href="/catalogo">
+			<ArrowLeft size={14} strokeWidth={2} />
+			<span>Seguir Comprando</span>
+		</a>
 	</div>
 </aside>
 
 <style>
 	.cart-summary {
-		background-color: var(--color-charcoal);
-		border-radius: var(--radius-xl);
-		padding: var(--space-5);
+		background: var(--color-surface);
+		border-radius: 1.5rem;
+		border: 1px solid var(--color-border);
+		padding: 1.5rem;
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-5);
+		gap: 1.25rem;
 		position: sticky;
-		top: calc(var(--header-height) + var(--space-4));
+		top: calc(var(--header-height) + 1rem);
 	}
 
 	.summary-title {
-		font-family: var(--font-display);
-		font-size: var(--text-xl);
-		font-weight: var(--font-bold);
-		color: var(--color-white);
+		font-family: var(--font-heading);
+		font-size: 1.125rem;
+		font-weight: 700;
+		color: var(--color-text-primary);
 		margin: 0;
 	}
 
 	.summary-rows {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-3);
+		gap: 0.75rem;
 	}
 
 	.summary-row {
 		display: flex;
 		justify-content: space-between;
-		font-size: var(--text-base);
-		color: var(--color-gray-300);
+		font-family: var(--font-body);
+		font-size: 0.9375rem;
+		color: var(--color-text-secondary);
+	}
+
+	.summary-value {
+		font-family: var(--font-mono);
+		font-weight: 500;
+		font-feature-settings: 'tnum';
 	}
 
 	.summary-row.total {
-		padding-top: var(--space-3);
-		border-top: 1px solid var(--color-gray-700);
-		font-family: var(--font-display);
-		font-size: var(--text-xl);
-		font-weight: var(--font-bold);
-		color: var(--color-white);
+		padding-top: 0.75rem;
+		border-top: 1px solid var(--color-border);
+		font-family: var(--font-heading);
+		font-size: 1.125rem;
+		font-weight: 700;
+		color: var(--color-text-primary);
 	}
 
-	.summary-row.total span:last-child {
+	.summary-row.total .summary-value {
+		font-family: var(--font-mono);
 		color: var(--color-gold);
 	}
 
 	.summary-note {
-		padding: var(--space-3);
-		background-color: var(--color-gray-800);
-		border-radius: var(--radius-md);
+		display: flex;
+		align-items: flex-start;
+		gap: 0.625rem;
+		padding: 0.875rem;
+		background: var(--color-canvas-elevated);
+		border-radius: 0.75rem;
+		border: 1px solid var(--color-border);
+		color: var(--color-text-muted);
 	}
 
 	.summary-note p {
-		font-size: var(--text-sm);
-		color: var(--color-gray-400);
+		font-family: var(--font-body);
+		font-size: 0.8125rem;
+		color: var(--color-text-muted);
 		margin: 0;
-		line-height: var(--leading-relaxed);
+		line-height: 1.5;
 	}
 
 	.summary-actions {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-3);
+		gap: 0.75rem;
 	}
 
 	.whatsapp-button {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		gap: var(--space-2);
-		padding: var(--space-4);
-		background-color: #25d366;
-		color: var(--color-white);
-		font-weight: var(--font-bold);
-		font-size: var(--text-lg);
-		border-radius: var(--radius-lg);
+		gap: 0.5rem;
+		padding: 0.875rem 1.5rem;
+		background: #25d366;
+		color: white;
+		font-family: var(--font-heading);
+		font-weight: 600;
+		font-size: 1rem;
+		border-radius: 0.75rem;
 		text-decoration: none;
 		transition:
-			transform var(--transition-fast),
-			box-shadow var(--transition-fast);
+			transform 0.15s ease,
+			box-shadow 0.2s ease;
 	}
 
 	.whatsapp-button:hover {
-		transform: translateY(-2px);
-		box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
-		color: var(--color-white);
+		transform: scale(1.02);
+		box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+	}
+
+	.clear-button {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		padding: 0.75rem 1rem;
+		background: transparent;
+		color: var(--color-text-muted);
+		font-family: var(--font-body);
+		font-weight: 500;
+		font-size: 0.875rem;
+		border: 1px solid var(--color-border);
+		border-radius: 0.75rem;
+		cursor: pointer;
+		transition:
+			color 0.15s ease,
+			border-color 0.15s ease,
+			background-color 0.15s ease;
+	}
+
+	.clear-button:hover {
+		color: var(--color-primary);
+		border-color: var(--color-primary);
+		background: rgba(180, 2, 12, 0.05);
 	}
 
 	.continue-shopping {
@@ -169,13 +213,27 @@
 	}
 
 	.continue-shopping a {
-		color: var(--color-gray-400);
-		font-size: var(--text-sm);
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		color: var(--color-text-muted);
+		font-family: var(--font-body);
+		font-size: 0.8125rem;
+		font-weight: 500;
 		text-decoration: none;
-		transition: color var(--transition-fast);
+		transition: color 0.15s ease;
 	}
 
 	.continue-shopping a:hover {
-		color: var(--color-white);
+		color: var(--color-gold);
+	}
+
+	/* Reduced motion */
+	@media (prefers-reduced-motion: reduce) {
+		.whatsapp-button,
+		.clear-button,
+		.continue-shopping a {
+			transition: none;
+		}
 	}
 </style>
