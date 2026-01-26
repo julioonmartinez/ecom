@@ -1,17 +1,20 @@
 <!--
   Root Layout
   Provides global styles, header, footer, and mobile navigation.
+  Includes View Transitions API for smooth page navigation.
 -->
 <script lang="ts">
 	import '$lib/styles/variables.css';
 	import '$lib/styles/reset.css';
 	import '$lib/styles/typography.css';
 	import '$lib/styles/animations.css';
+	import '$lib/styles/transitions.css';
 
 	import Header from '$lib/presentation/components/layout/Header.svelte';
 	import Footer from '$lib/presentation/components/layout/Footer.svelte';
 	import MobileNav from '$lib/presentation/components/layout/MobileNav.svelte';
 	import { cart } from '$lib/presentation/stores/cartStore.svelte';
+	import { onNavigate } from '$app/navigation';
 
 	let { children } = $props();
 
@@ -24,6 +27,19 @@
 	function toggleMenu() {
 		menuOpen = !menuOpen;
 	}
+
+	// View Transitions API integration for smooth page navigation
+	onNavigate((navigation) => {
+		// Check if View Transitions API is supported
+		if (!document.startViewTransition) return;
+
+		return new Promise((resolve) => {
+			document.startViewTransition(async () => {
+				resolve();
+				await navigation.complete;
+			});
+		});
+	});
 </script>
 
 <svelte:head>
