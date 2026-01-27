@@ -9,7 +9,8 @@
   - Glassmorphism effects
 -->
 <script lang="ts">
-	import Hero from '$lib/presentation/components/home/Hero.svelte';
+	// import Hero from '$lib/presentation/components/home/Hero.svelte'; // V1 - Original
+	import HeroV2 from '$lib/presentation/components/home/HeroV2.svelte'; // V2 - Carousel
 	import ProductCard from '$lib/presentation/components/product/ProductCard.svelte';
 	import Button from '$lib/presentation/components/common/Button.svelte';
 	import { getFeaturedProducts } from '$lib/data/products';
@@ -45,8 +46,8 @@
 	/>
 </svelte:head>
 
-<!-- Hero Section -->
-<Hero />
+<!-- Hero Section (V2 - Carousel) -->
+<HeroV2 />
 
 <!-- Featured Products Section -->
 <section class="section featured-section">
