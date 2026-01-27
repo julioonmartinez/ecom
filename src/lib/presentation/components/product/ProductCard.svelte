@@ -8,14 +8,14 @@
   - JetBrains Mono for prices
   - Surface layer for card background
   - Scale hover effects
+  - Animated add-to-cart button feedback
 -->
 <script lang="ts">
 	import type { Product } from '$lib/domain/entities/Product';
 	import { formatPrice } from '$lib/domain/entities/Product';
 	import { getCategoryName } from '$lib/domain/entities/Category';
 	import Image from '$lib/presentation/components/common/Image.svelte';
-	import Button from '$lib/presentation/components/common/Button.svelte';
-	import { Star, Plus, ShoppingCart } from 'lucide-svelte';
+	import { Star, Plus, Check } from 'lucide-svelte';
 
 	interface Props {
 		/** Product to display */
@@ -26,10 +26,23 @@
 
 	let { product, onAddToCart }: Props = $props();
 
-	function handleAddToCart(event: MouseEvent) {
+	// Animation state for add to cart button
+	let isAdding = $state(false);
+
+	async function handleAddToCart(event: MouseEvent) {
 		event.preventDefault();
 		event.stopPropagation();
+
+		// Trigger animation
+		isAdding = true;
+
+		// Call the callback
 		onAddToCart?.(product);
+
+		// Reset after animation
+		setTimeout(() => {
+			isAdding = false;
+		}, 1500);
 	}
 </script>
 
@@ -81,10 +94,24 @@
 				</div>
 
 				{#if product.inStock}
-					<Button variant="primary" size="sm" onclick={handleAddToCart}>
-						<Plus size={16} strokeWidth={2.5} />
-						<span>Agregar</span>
-					</Button>
+					<button
+						class="add-btn"
+						class:adding={isAdding}
+						onclick={handleAddToCart}
+						disabled={isAdding}
+					>
+						{#if isAdding}
+							<span class="btn-icon check">
+								<Check size={16} strokeWidth={2.5} />
+							</span>
+							<span>Agregado</span>
+						{:else}
+							<span class="btn-icon">
+								<Plus size={16} strokeWidth={2.5} />
+							</span>
+							<span>Agregar</span>
+						{/if}
+					</button>
 				{:else}
 					<span class="out-of-stock-text">No disponible</span>
 				{/if}
@@ -202,6 +229,7 @@
 		display: -webkit-box;
 		-webkit-line-clamp: 2;
 		-webkit-box-orient: vertical;
+		line-clamp: 2;
 		overflow: hidden;
 		margin: 0;
 	}
@@ -243,11 +271,76 @@
 		font-style: italic;
 	}
 
+	/* Add Button */
+	.add-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.375rem;
+		padding: 0.5rem 1rem;
+		min-height: 36px;
+		background: var(--color-primary, #b4020c);
+		color: white;
+		border: none;
+		border-radius: 0.75rem;
+		font-family: var(--font-heading);
+		font-size: 0.875rem;
+		font-weight: 600;
+		cursor: pointer;
+		transition:
+			transform 0.15s ease,
+			background-color 0.2s ease,
+			box-shadow 0.2s ease;
+	}
+
+	.add-btn:hover:not(:disabled) {
+		transform: scale(1.05);
+		box-shadow: 0 4px 12px rgba(180, 2, 12, 0.3);
+	}
+
+	.add-btn:active:not(:disabled) {
+		transform: scale(0.98);
+	}
+
+	/* Adding state - success feedback */
+	.add-btn.adding {
+		background: var(--color-success, #22c55e);
+		transform: scale(0.95);
+		pointer-events: none;
+	}
+
+	.btn-icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.btn-icon.check {
+		animation: check-pop 0.3s ease-out;
+	}
+
+	@keyframes check-pop {
+		0% {
+			transform: scale(0);
+		}
+		50% {
+			transform: scale(1.3);
+		}
+		100% {
+			transform: scale(1);
+		}
+	}
+
 	/* Reduced motion */
 	@media (prefers-reduced-motion: reduce) {
 		.product-card,
-		.card-image :global(img) {
+		.card-image :global(img),
+		.add-btn {
 			transition: none;
+		}
+
+		.btn-icon.check {
+			animation: none;
 		}
 	}
 </style>

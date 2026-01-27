@@ -20,6 +20,21 @@
 
 	let { cartCount = 0 }: Props = $props();
 
+	// Track cart count changes for badge animation
+	let previousCount = $state(0);
+	let badgeAnimating = $state(false);
+
+	$effect(() => {
+		if (cartCount > previousCount && previousCount !== 0) {
+			// Item was added, trigger animation
+			badgeAnimating = true;
+			setTimeout(() => {
+				badgeAnimating = false;
+			}, 600);
+		}
+		previousCount = cartCount;
+	});
+
 	// Navigation items (excluding CTA)
 	const navItems = [
 		{ href: '/', label: 'Inicio', icon: Home },
@@ -75,7 +90,7 @@
 			<span class="nav-icon">
 				<item.icon size={22} strokeWidth={active ? 2 : 1.5} />
 				{#if item.showBadge && cartCount > 0}
-					<span class="badge">{cartCount}</span>
+					<span class="badge" class:animating={badgeAnimating}>{cartCount}</span>
 				{/if}
 			</span>
 			<span class="nav-label">{item.label}</span>
@@ -167,6 +182,30 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
+		transition: transform 0.2s ease;
+	}
+
+	/* Badge bounce animation when item is added */
+	.badge.animating {
+		animation: badge-bounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+	}
+
+	@keyframes badge-bounce {
+		0% {
+			transform: scale(1);
+		}
+		30% {
+			transform: scale(1.4);
+		}
+		50% {
+			transform: scale(0.9);
+		}
+		70% {
+			transform: scale(1.2);
+		}
+		100% {
+			transform: scale(1);
+		}
 	}
 
 	/* ================================================

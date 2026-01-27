@@ -13,7 +13,8 @@
 	import Header from '$lib/presentation/components/layout/Header.svelte';
 	import Footer from '$lib/presentation/components/layout/Footer.svelte';
 	import MobileNav from '$lib/presentation/components/layout/MobileNav.svelte';
-	import { cart } from '$lib/presentation/stores/cartStore.svelte';
+	import AddToCartToast from '$lib/presentation/components/common/AddToCartToast.svelte';
+	import { cart } from '$lib/presentation/stores/cartStore.svelte.ts';
 	import { onNavigate } from '$app/navigation';
 
 	let { children } = $props();
@@ -71,6 +72,7 @@
 	<Footer />
 
 	<MobileNav {cartCount} />
+	<AddToCartToast />
 </div>
 
 <style>

@@ -24,6 +24,9 @@ class CartStore {
     // Reactive state
     items = $state<CartItem[]>([]);
 
+    // Event flag for add animation - tracks last added item
+    lastAddedItem = $state<{ name: string; image: string; timestamp: number } | null>(null);
+
     constructor() {
         // Load from localStorage on initialization
         if (browser) {
@@ -93,6 +96,13 @@ class CartStore {
         }
 
         this.save();
+
+        // Trigger add event for animations
+        this.lastAddedItem = {
+            name: product.name,
+            image: product.image,
+            timestamp: Date.now()
+        };
     }
 
     /**
