@@ -1,3 +1,7 @@
-# allow crawling everything by default
+# https://www.robotstxt.org/robotstxt.html
+# Allow crawling everything by default
 User-agent: *
 Disallow:
+
+# Sitemap
+Sitemap: https://lanutria.com.mx/sitemap.xml

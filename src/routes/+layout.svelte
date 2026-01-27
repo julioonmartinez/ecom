@@ -50,16 +50,103 @@
 		content="La Nutria - Carnicería selecta en Zamora, Michoacán. Cortes premium de res, cerdo y aves. Calcula tu parrillada y ordena por WhatsApp."
 	/>
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<meta name="theme-color" content="#000000" />
+	<meta name="theme-color" content="#8B0000" />
+	<meta name="author" content="La Nutria" />
+	<meta name="robots" content="index, follow" />
 
-	<!-- Open Graph -->
+	<!-- Canonical URL -->
+	<link rel="canonical" href="https://lanutria.com.mx/" />
+
+	<!-- Open Graph / Facebook -->
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://lanutria.com.mx/" />
 	<meta property="og:title" content="La Nutria | Cortes Selectos" />
 	<meta
 		property="og:description"
-		content="Carnicería selecta en Zamora. Cortes premium para paladares exigentes."
+		content="Carnicería selecta en Zamora, Michoacán. Cortes premium de res, cerdo y aves. Servicio a domicilio."
 	/>
-	<meta property="og:type" content="website" />
+	<meta property="og:image" content="https://lanutria.com.mx/og-image.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="La Nutria - Carne Selecta" />
 	<meta property="og:locale" content="es_MX" />
+	<meta property="og:site_name" content="La Nutria" />
+
+	<!-- Twitter Card -->
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:url" content="https://lanutria.com.mx/" />
+	<meta name="twitter:title" content="La Nutria | Cortes Selectos" />
+	<meta
+		name="twitter:description"
+		content="Carnicería selecta en Zamora, Michoacán. Cortes premium de res, cerdo y aves."
+	/>
+	<meta name="twitter:image" content="https://lanutria.com.mx/og-image.png" />
+
+	<!-- Schema.org Structured Data -->
+	{@html `<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "LocalBusiness",
+		"name": "La Nutria",
+		"description": "Carnicería selecta en Zamora, Michoacán. Cortes premium de res, cerdo y aves.",
+		"image": "https://lanutria.com.mx/og-image.png",
+		"logo": "https://lanutria.com.mx/images/logo.jpeg",
+		"url": "https://lanutria.com.mx",
+		"telephone": "+52-351-512-4021",
+		"address": {
+			"@type": "PostalAddress",
+			"streetAddress": "Pino Suárez Sur #398",
+			"addressLocality": "Zamora",
+			"addressRegion": "Michoacán",
+			"postalCode": "59600",
+			"addressCountry": "MX"
+		},
+		"geo": {
+			"@type": "GeoCoordinates",
+			"latitude": 19.9833,
+			"longitude": -102.2833
+		},
+		"openingHoursSpecification": [
+			{
+				"@type": "OpeningHoursSpecification",
+				"dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+				"opens": "08:00",
+				"closes": "17:00"
+			},
+			{
+				"@type": "OpeningHoursSpecification",
+				"dayOfWeek": "Sunday",
+				"opens": "08:00",
+				"closes": "15:00"
+			}
+		],
+		"priceRange": "$$",
+		"paymentAccepted": "Cash, Credit Card",
+		"currenciesAccepted": "MXN",
+		"areaServed": {
+			"@type": "City",
+			"name": "Zamora"
+		},
+		"hasOfferCatalog": {
+			"@type": "OfferCatalog",
+			"name": "Cortes de Carne",
+			"itemListElement": [
+				{
+					"@type": "OfferCatalog",
+					"name": "Res"
+				},
+				{
+					"@type": "OfferCatalog",
+					"name": "Cerdo"
+				},
+				{
+					"@type": "OfferCatalog",
+					"name": "Aves"
+				}
+			]
+		}
+	}
+	</script>`}
 </svelte:head>
 
 <div class="app">
