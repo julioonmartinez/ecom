@@ -24,28 +24,31 @@
 	} from 'lucide-svelte';
 	import Button from '$lib/presentation/components/common/Button.svelte';
 
-	// Slide definitions
+	// Slide definitions with overlay tints
 	const slides = [
 		{
 			id: 'product',
 			headline: 'Cortes Finos con Calidad de Exportación',
 			subheadline: 'Carne certificada SAGARPA, directo del rancho a tu parrilla',
 			cta: { label: 'Ver Catálogo', href: '/catalogo', icon: ShoppingBag },
-			accentColor: 'var(--color-primary)'
+			accentColor: 'var(--color-primary)',
+			overlayTint: 'rgba(180, 2, 12, 0.15)' // Red tint
 		},
 		{
 			id: 'delivery',
 			headline: 'Envío a Domicilio Sin Costo',
 			subheadline: 'Martes a Sábado, 8:00 AM - 3:00 PM en Zamora',
 			cta: { label: 'Ordenar Ahora', href: '/catalogo', icon: Truck },
-			accentColor: 'var(--color-gold)'
+			accentColor: 'var(--color-gold)',
+			overlayTint: 'rgba(212, 165, 116, 0.12)' // Gold tint
 		},
 		{
 			id: 'calculator',
 			headline: 'Calcula Tu Parrillada Perfecta',
 			subheadline: 'Dinos cuántos invitados y te decimos qué cortes necesitas',
 			cta: { label: 'Usar Calculadora', href: '/calculadora', icon: Flame },
-			accentColor: 'var(--color-primary)'
+			accentColor: 'var(--color-primary)',
+			overlayTint: 'rgba(255, 120, 50, 0.12)' // Fire/orange tint
 		}
 	];
 
@@ -99,6 +102,7 @@
 
 <section
 	class="hero-v2"
+	style="--overlay-tint: {slides[currentSlide].overlayTint}"
 	onmouseenter={handleMouseEnter}
 	onmouseleave={handleMouseLeave}
 	role="region"
@@ -203,12 +207,15 @@
 	.hero-overlay {
 		position: absolute;
 		inset: 0;
-		background: linear-gradient(
-			180deg,
-			rgba(15, 15, 15, 0.5) 0%,
-			rgba(15, 15, 15, 0.75) 50%,
-			rgba(15, 15, 15, 0.95) 100%
-		);
+		background:
+			linear-gradient(180deg, var(--overlay-tint, rgba(180, 2, 12, 0.15)) 0%, transparent 60%),
+			linear-gradient(
+				180deg,
+				rgba(15, 15, 15, 0.5) 0%,
+				rgba(15, 15, 15, 0.75) 50%,
+				rgba(15, 15, 15, 0.95) 100%
+			);
+		transition: background 0.8s ease;
 	}
 
 	/* Ember particles */
