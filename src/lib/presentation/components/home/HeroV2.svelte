@@ -124,7 +124,7 @@
 		<!-- Logo -->
 		<div class="hero-brand">
 			<div class="brand-logo">
-				<img src="/images/logo.jpeg" alt="La Nutria" class="logo-img" />
+				<img src="/images/logo-icon.png" alt="La Nutria" class="logo-img" />
 			</div>
 			<span class="brand-name">La Nutria</span>
 		</div>
@@ -289,22 +289,21 @@
 	}
 
 	.brand-logo {
-		width: 48px;
-		height: 48px;
+		width: 72px;
+		height: 72px;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		background: var(--color-surface-glass, rgba(31, 41, 55, 0.7));
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
-		border-radius: 0.875rem;
-		border: 1px solid rgba(255, 255, 255, 0.08);
+		background: transparent;
+		border-radius: 0.5rem;
+		overflow: hidden;
 	}
 
 	.logo-img {
-		width: 32px;
-		height: 32px;
+		width: 100%;
+		height: 100%;
 		object-fit: contain;
+		filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
 	}
 
 	.brand-name {
@@ -483,13 +482,13 @@
 	/* Responsive */
 	@media (min-width: 768px) {
 		.brand-logo {
-			width: 64px;
-			height: 64px;
+			width: 96px;
+			height: 96px;
 		}
 
 		.logo-img {
-			width: 42px;
-			height: 42px;
+			width: 100%;
+			height: 100%;
 		}
 
 		.brand-name {

@@ -40,7 +40,7 @@
 		<!-- Logo -->
 		<a href="/" class="logo">
 			<div class="logo-icon">
-				<img src="/images/logo.svg" alt="" class="logo-img" />
+				<img src="/images/logo-icon.png" alt="" class="logo-img" />
 			</div>
 			<span class="logo-text">La Nutria</span>
 		</a>
@@ -131,22 +131,21 @@
 	}
 
 	.logo-icon {
-		width: 40px;
-		height: 40px;
+		width: 44px;
+		height: 44px;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		background: var(--color-surface-glass, rgba(31, 41, 55, 0.6));
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
-		border-radius: 0.75rem;
-		border: 1px solid rgba(255, 255, 255, 0.06);
+		background: transparent;
+		border-radius: 0.5rem;
+		overflow: hidden;
 	}
 
 	.logo-img {
-		width: 24px;
-		height: 24px;
+		width: 100%;
+		height: 100%;
 		object-fit: contain;
+		filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
 	}
 
 	.logo-text {
