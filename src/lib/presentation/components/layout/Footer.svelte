@@ -28,8 +28,9 @@
 		{ href: '/catalogo?categoria=res', label: 'Res', icon: Beef },
 		{ href: '/catalogo?categoria=cerdo', label: 'Cerdo', icon: PiggyBank },
 		{ href: '/catalogo?categoria=aves', label: 'Aves', icon: Bird },
-		{ href: '/catalogo?categoria=complementos', label: 'Complementos', icon: Salad },
-		{ href: '/catalogo?categoria=paquetes', label: 'Paquetes', icon: Package }
+		{ href: '/catalogo?categoria=complementos', label: 'Complementos', icon: Salad }
+		// STANDBY: Paquetes feature - uncomment when ready
+		// { href: '/catalogo?categoria=paquetes', label: 'Paquetes', icon: Package }
 	];
 </script>
 
@@ -54,7 +55,9 @@
 				<li><a href="/">Inicio</a></li>
 				<li><a href="/catalogo">Catálogo</a></li>
 				<li><a href="/calculadora">Calculadora</a></li>
-				<li><a href="/cajas">Cajas de Carne</a></li>
+				<!-- STANDBY: Cajas de Carne feature - uncomment when ready
+			<li><a href="/cajas">Cajas de Carne</a></li>
+			-->
 				<li><a href="/blog">Blog</a></li>
 				<li><a href="/contacto">Contacto</a></li>
 			</ul>

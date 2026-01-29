@@ -279,39 +279,39 @@ export const products: Product[] = [
     },
 
     // ============================================
-    // PACKS (Paquetes)
+    // STANDBY: PACKS (Paquetes) - uncomment when ready
     // ============================================
-    {
-        id: '17',
-        slug: 'paquete-parrillada-familiar',
-        name: 'Paquete Parrillada Familiar',
-        description:
-            '2kg arrachera, 1kg chorizo, 1kg salchichas. Para 8-10 personas.',
-        category: 'packs',
-        pricePerKg: 220, // precio promedio por kg
-        image: '/images/products/paquete-familiar.webp',
-        placeholder: PLACEHOLDER,
-        inStock: true,
-        featured: true,
-        tags: ['oferta', 'parrilla', 'popular'],
-        cookingSuggestion: 'Incluye instrucciones de preparación.',
-        flavorProfile: 'Variado, completo'
-    },
-    {
-        id: '18',
-        slug: 'paquete-desayuno',
-        name: 'Paquete Desayuno',
-        description:
-            '500g tocino, 500g chorizo, 1 docena huevos. Todo para el fin de semana.',
-        category: 'packs',
-        pricePerKg: 180,
-        image: '/images/products/paquete-desayuno.webp',
-        placeholder: PLACEHOLDER,
-        inStock: true,
-        featured: false,
-        tags: ['desayuno', 'oferta'],
-        flavorProfile: 'Desayuno completo'
-    }
+    // {
+    //     id: '17',
+    //     slug: 'paquete-parrillada-familiar',
+    //     name: 'Paquete Parrillada Familiar',
+    //     description:
+    //         '2kg arrachera, 1kg chorizo, 1kg salchichas. Para 8-10 personas.',
+    //     category: 'packs',
+    //     pricePerKg: 220,
+    //     image: '/images/products/paquete-familiar.webp',
+    //     placeholder: PLACEHOLDER,
+    //     inStock: true,
+    //     featured: true,
+    //     tags: ['oferta', 'parrilla', 'popular'],
+    //     cookingSuggestion: 'Incluye instrucciones de preparación.',
+    //     flavorProfile: 'Variado, completo'
+    // },
+    // {
+    //     id: '18',
+    //     slug: 'paquete-desayuno',
+    //     name: 'Paquete Desayuno',
+    //     description:
+    //         '500g tocino, 500g chorizo, 1 docena huevos. Todo para el fin de semana.',
+    //     category: 'packs',
+    //     pricePerKg: 180,
+    //     image: '/images/products/paquete-desayuno.webp',
+    //     placeholder: PLACEHOLDER,
+    //     inStock: true,
+    //     featured: false,
+    //     tags: ['desayuno', 'oferta'],
+    //     flavorProfile: 'Desayuno completo'
+    // }
 ];
 
 // ============================================

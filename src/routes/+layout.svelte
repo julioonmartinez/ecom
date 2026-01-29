@@ -4,6 +4,7 @@
   Includes View Transitions API for smooth page navigation.
 -->
 <script lang="ts">
+	import { PUBLIC_SITE_URL } from '$env/static/public';
 	import '$lib/styles/variables.css';
 	import '$lib/styles/reset.css';
 	import '$lib/styles/typography.css';
@@ -14,7 +15,7 @@
 	import Footer from '$lib/presentation/components/layout/Footer.svelte';
 	import MobileNav from '$lib/presentation/components/layout/MobileNav.svelte';
 	import AddToCartToast from '$lib/presentation/components/common/AddToCartToast.svelte';
-	import { cart } from '$lib/presentation/stores/cartStore.svelte.ts';
+	import { cart } from '$lib/presentation/stores/cartStore.svelte';
 	import { onNavigate } from '$app/navigation';
 
 	let { children } = $props();
@@ -55,17 +56,17 @@
 	<meta name="robots" content="index, follow" />
 
 	<!-- Canonical URL -->
-	<link rel="canonical" href="https://lanutria.com.mx/" />
+	<link rel="canonical" href="{PUBLIC_SITE_URL}/" />
 
 	<!-- Open Graph / Facebook -->
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content="https://lanutria.com.mx/" />
+	<meta property="og:url" content="{PUBLIC_SITE_URL}/" />
 	<meta property="og:title" content="La Nutria | Cortes Selectos" />
 	<meta
 		property="og:description"
 		content="Carnicería selecta en Zamora, Michoacán. Cortes premium de res, cerdo y aves. Servicio a domicilio."
 	/>
-	<meta property="og:image" content="https://lanutria.com.mx/og-image.png" />
+	<meta property="og:image" content="{PUBLIC_SITE_URL}/og-image.png" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
 	<meta property="og:image:alt" content="La Nutria - Carne Selecta" />
@@ -74,13 +75,13 @@
 
 	<!-- Twitter Card -->
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:url" content="https://lanutria.com.mx/" />
+	<meta name="twitter:url" content="{PUBLIC_SITE_URL}/" />
 	<meta name="twitter:title" content="La Nutria | Cortes Selectos" />
 	<meta
 		name="twitter:description"
 		content="Carnicería selecta en Zamora, Michoacán. Cortes premium de res, cerdo y aves."
 	/>
-	<meta name="twitter:image" content="https://lanutria.com.mx/og-image.png" />
+	<meta name="twitter:image" content="{PUBLIC_SITE_URL}/og-image.png" />
 
 	<!-- Schema.org Structured Data -->
 	{@html `<script type="application/ld+json">
@@ -89,9 +90,9 @@
 		"@type": "LocalBusiness",
 		"name": "La Nutria",
 		"description": "Carnicería selecta en Zamora, Michoacán. Cortes premium de res, cerdo y aves.",
-		"image": "https://lanutria.com.mx/og-image.png",
-		"logo": "https://lanutria.com.mx/images/logo.jpeg",
-		"url": "https://lanutria.com.mx",
+		"image": "${PUBLIC_SITE_URL}/og-image.png",
+		"logo": "${PUBLIC_SITE_URL}/images/logo.jpeg",
+		"url": "${PUBLIC_SITE_URL}",
 		"telephone": "+52-351-512-4021",
 		"address": {
 			"@type": "PostalAddress",

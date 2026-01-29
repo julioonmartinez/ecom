@@ -45,7 +45,8 @@
 		<!-- Logo/Brand -->
 		<div class="hero-brand animate-fadeInUp stagger-1">
 			<div class="brand-logo">
-				<img src="/images/logo.svg" alt="La Nutria" class="logo-img" />
+				<!-- <img src="/images/logo.svg" alt="La Nutria" class="logo-img" /> -->
+				<img src="/images/logo.jpeg" alt="La Nutria" class="logo-img" />
 			</div>
 			<span class="brand-name">La Nutria</span>
 		</div>

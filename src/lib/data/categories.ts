@@ -48,14 +48,15 @@ export const categories: Category[] = [
         slug: 'complementos',
         order: 4
     },
-    {
-        id: 'packs',
-        name: 'Paquetes',
-        description: 'Combos especiales listos para tu evento',
-        icon: 'Package',  // lucide-svelte icon name
-        slug: 'paquetes',
-        order: 5
-    }
+    // STANDBY: Packs category - uncomment when ready
+    // {
+    //     id: 'packs',
+    //     name: 'Paquetes',
+    //     description: 'Combos especiales listos para tu evento',
+    //     icon: 'Package',
+    //     slug: 'paquetes',
+    //     order: 5
+    // }
 ];
 
 /**
