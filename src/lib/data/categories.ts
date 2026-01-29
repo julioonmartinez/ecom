@@ -31,32 +31,8 @@ export const categories: Category[] = [
         icon: 'Ham',  // lucide-svelte icon name
         slug: 'cerdo',
         order: 2
-    },
-    {
-        id: 'poultry',
-        name: 'Aves',
-        description: 'Pollo y aves frescas de granja',
-        icon: 'Bird',  // lucide-svelte icon name
-        slug: 'aves',
-        order: 3
-    },
-    {
-        id: 'addons',
-        name: 'Complementos',
-        description: 'Todo para completar tu parrillada',
-        icon: 'Salad',  // lucide-svelte icon name
-        slug: 'complementos',
-        order: 4
-    },
-    // STANDBY: Packs category - uncomment when ready
-    // {
-    //     id: 'packs',
-    //     name: 'Paquetes',
-    //     description: 'Combos especiales listos para tu evento',
-    //     icon: 'Package',
-    //     slug: 'paquetes',
-    //     order: 5
-    // }
+    }
+    // Poultry and Addons removed as per current menu image status
 ];
 
 /**
