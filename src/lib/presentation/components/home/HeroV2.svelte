@@ -194,6 +194,20 @@
 			</button>
 		</div>
 
+		<!-- Trust badges - Now above progress for better CTA proximity -->
+		<div class="trust-badges-wrapper">
+			<div class="trust-badges">
+				{#each trustBadges as badge}
+					<div class="trust-badge">
+						<span class="trust-badge-icon">
+							<badge.icon size={18} strokeWidth={1.5} />
+						</span>
+						<span>{badge.label}</span>
+					</div>
+				{/each}
+			</div>
+		</div>
+
 		<!-- Progress bar indicators -->
 		<div class="progress-indicators" role="tablist">
 			{#each slides as slide, index}
@@ -215,18 +229,6 @@
 								: 0}%"
 					></span>
 				</button>
-			{/each}
-		</div>
-
-		<!-- Trust badges -->
-		<div class="trust-badges">
-			{#each trustBadges as badge}
-				<div class="trust-badge">
-					<span class="trust-badge-icon">
-						<badge.icon size={18} strokeWidth={1.5} />
-					</span>
-					<span>{badge.label}</span>
-				</div>
 			{/each}
 		</div>
 	</div>
@@ -372,11 +374,17 @@
 		gap: var(--space-lg, 2rem);
 	}
 
-	/* Carousel */
+	/* Carousel - Fixed height to prevent layout shift */
 	.carousel {
 		position: relative;
 		width: 100%;
-		min-height: 220px;
+		height: 260px; /* Fixed height for mobile */
+	}
+
+	@media (min-width: 768px) {
+		.carousel {
+			height: 280px;
+		}
 	}
 
 	.slide {
@@ -395,8 +403,8 @@
 			transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 	}
 
+	/* Active slide - stays absolute, only changes opacity/transform */
 	.slide.active {
-		position: relative;
 		opacity: 1;
 		transform: translateY(0);
 		pointer-events: auto;
@@ -561,14 +569,44 @@
 		background: var(--color-primary, #b4020c);
 	}
 
-	/* Trust badges - Enhanced */
+	/* Trust badges - Horizontal scroll on mobile, never wrap */
+	.trust-badges-wrapper {
+		width: 100%;
+		position: relative;
+		animation: fadeInUp 0.6s ease-out 0.3s backwards;
+	}
+
 	.trust-badges {
 		display: flex;
-		flex-wrap: wrap;
+		flex-wrap: nowrap;
 		justify-content: center;
-		gap: var(--space-sm, 0.75rem);
-		margin-top: var(--space-sm, 0.75rem);
-		animation: fadeInUp 0.6s ease-out 0.4s backwards;
+		gap: 0.625rem;
+		padding: 0.25rem 0;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+		-ms-overflow-style: none;
+	}
+
+	.trust-badges::-webkit-scrollbar {
+		display: none;
+	}
+
+	/* On very small screens, allow scroll with padding */
+	@media (max-width: 480px) {
+		.trust-badges {
+			justify-content: flex-start;
+			padding: 0.25rem 1.5rem;
+			/* Mask effect using gradient on the container */
+			mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+			-webkit-mask-image: linear-gradient(
+				to right,
+				transparent 0%,
+				black 8%,
+				black 92%,
+				transparent 100%
+			);
+		}
 	}
 
 	.trust-badge {
@@ -586,6 +624,8 @@
 		font-weight: 500;
 		color: var(--color-text-secondary, #a1a1aa);
 		transition: all 0.25s ease;
+		white-space: nowrap;
+		flex-shrink: 0;
 	}
 
 	.trust-badge:hover {
