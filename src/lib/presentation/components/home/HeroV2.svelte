@@ -49,7 +49,10 @@
 			id: 'calculator',
 			headline: 'Calcula Tu Parrillada Perfecta',
 			subheadline: 'Dinos cuántos invitados y te decimos qué cortes necesitas',
-			cta: { label: 'Usar Calculadora', href: '/calculadora', icon: Flame },
+			// CTA Copy Options:
+			// - 'Armar Mi Parrilla': Creates ownership ("mi") + action verb, more engaging
+			// - 'Empezar': Shorter, reduces cognitive friction, works if headline provides context
+			cta: { label: 'Armar Mi Parrilla', href: '/calculadora', icon: Flame },
 			badge: { text: 'Nuevo', icon: Sparkles },
 			accentColor: 'var(--color-primary)',
 			overlayTint: 'rgba(255, 120, 50, 0.12)'

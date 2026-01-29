@@ -44,7 +44,11 @@
 	];
 
 	// CTA Item - Separated for special treatment
-	const ctaItem = { href: '/calculadora', label: 'Calcular', icon: Flame };
+	// Label Options:
+	// - 'Armar': Action verb, differentiator, evokes building something
+	// - 'Parrilla': Noun-based, memorable, directly references the result
+	// - 'Calcular': Generic but universally understood, safe choice
+	const ctaItem = { href: '/calculadora', label: 'Armar', icon: Flame };
 
 	// Check if current path matches
 	function isActive(href: string, currentPath: string): boolean {
