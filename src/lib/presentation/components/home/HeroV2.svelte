@@ -189,11 +189,19 @@
 	.hero-v2 {
 		position: relative;
 		min-height: 100vh;
+		min-height: 100dvh;
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		overflow: hidden;
 		background: var(--color-canvas, #0f0f0f);
+	}
+
+	/* Adjust center point on mobile to account for MobileNav */
+	@media (max-width: 1023px) {
+		.hero-v2 {
+			padding-bottom: calc(var(--mobile-nav-height, 72px) + env(safe-area-inset-bottom) + 2rem);
+		}
 	}
 
 	/* Background */

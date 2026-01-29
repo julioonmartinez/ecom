@@ -24,7 +24,7 @@
 	// WhatsApp configuration - easy to update
 	const WHATSAPP_NUMBER = '523513470978';
 	const BUSINESS_NAME = 'La Nutria - Cortes Selectos';
-	const ADDRESS = 'Av. Principal #123, Centro, Zamora, Michoacán';
+	const ADDRESS = 'Pino Suárez Sur #398 CP 59600, Zamora, Michoacán';
 
 	const businessHours = [
 		{ day: 'Lunes a Viernes', hours: '8:00 AM - 8:00 PM' },
@@ -203,9 +203,7 @@
 				</div>
 				<div class="faq-item">
 					<h3 class="faq-question">¿Aceptan tarjetas?</h3>
-					<p class="faq-answer">
-						Aceptamos efectivo, transferencias y próximamente tarjetas de débito/crédito.
-					</p>
+					<p class="faq-answer">Aceptamos efectivo y tarjetas de débito/crédito.</p>
 				</div>
 			</div>
 		</section>

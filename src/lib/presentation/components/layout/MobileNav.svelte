@@ -105,7 +105,7 @@
 		left: 0;
 		right: 0;
 		z-index: 100;
-		height: var(--mobile-nav-height, 72px);
+		height: calc(var(--mobile-nav-height, 72px) + env(safe-area-inset-bottom));
 		background-color: rgba(10, 10, 10, 0.95);
 		backdrop-filter: blur(16px);
 		-webkit-backdrop-filter: blur(16px);

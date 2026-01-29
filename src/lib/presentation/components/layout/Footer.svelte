@@ -261,6 +261,7 @@
 	.footer-bottom {
 		border-top: 1px solid var(--color-border);
 		background: var(--color-canvas);
+		padding-bottom: 6rem;
 	}
 
 	.footer-bottom-container {
