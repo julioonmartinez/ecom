@@ -16,9 +16,7 @@
 		ShoppingCart,
 		Package,
 		Coins,
-		Flame,
-		Map,
-		ExternalLink
+		Flame
 	} from 'lucide-svelte';
 
 	// WhatsApp configuration - easy to update
@@ -90,19 +88,17 @@
 
 				<!-- Map Placeholder -->
 				<div class="map-container">
-					<div class="map-placeholder">
-						<Map size={40} strokeWidth={1} />
-						<p>Mapa interactivo</p>
-						<a
-							href="https://maps.google.com/?q=Zamora,Michoacán"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="map-link"
-						>
-							<span>Abrir en Google Maps</span>
-							<ExternalLink size={14} strokeWidth={2} />
-						</a>
-					</div>
+					<iframe
+						title="Ubicación La Nutria"
+						src="https://maps.google.com/maps?q=Pino%20Su%C3%A1rez%20Sur%20398%2C%20Zamora%2C%20Michoac%C3%A1n&t=&z=15&ie=UTF8&iwloc=&output=embed"
+						width="100%"
+						height="100%"
+						style="border:0"
+						allowfullscreen={true}
+						loading="lazy"
+						referrerpolicy="no-referrer-when-downgrade"
+						class="map-frame"
+					></iframe>
 				</div>
 
 				<div class="address">
@@ -324,39 +320,27 @@
 	/* Map Card */
 	.map-container {
 		margin-bottom: 1rem;
-	}
-
-	.map-placeholder {
+		width: 100%;
 		aspect-ratio: 16 / 10;
-		background: var(--color-canvas-elevated);
+		overflow: hidden;
 		border-radius: 1rem;
 		border: 1px solid var(--color-border);
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		gap: 0.5rem;
-		color: var(--color-text-muted);
+		background: var(--color-canvas-elevated);
 	}
 
-	.map-placeholder p {
-		font-size: 0.875rem;
-		margin: 0;
+	.map-frame {
+		display: block;
+		width: 100%;
+		height: 100%;
+		/* Dark mode filter: Invert lightness but keep colors somewhat natural */
+		filter: grayscale(100%) invert(100%) contrast(90%);
+		transition: filter 0.3s ease;
+		mix-blend-mode: hard-light;
 	}
 
-	.map-link {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.375rem;
-		color: var(--color-primary);
-		font-weight: 500;
-		font-size: 0.875rem;
-		text-decoration: none;
-		transition: color 0.15s ease;
-	}
-
-	.map-link:hover {
-		color: var(--color-primary-light);
+	.map-frame:hover {
+		/* Bring back some color on hover */
+		filter: grayscale(0%) invert(100%) contrast(100%);
 	}
 
 	.address-text {

@@ -64,13 +64,13 @@
 			</a>
 
 			<!-- Mobile Menu Toggle -->
-			<button
+			<!-- <button
 				class="action-btn menu-toggle"
 				aria-label="Abrir menú"
 				onclick={() => onMenuToggle?.()}
 			>
 				<Menu size={22} strokeWidth={1.5} />
-			</button>
+			</button> -->
 
 			<!-- Desktop CTA -->
 			<div class="desktop-cta">

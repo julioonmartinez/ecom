@@ -105,7 +105,6 @@
 	style="--overlay-tint: {slides[currentSlide].overlayTint}"
 	onmouseenter={handleMouseEnter}
 	onmouseleave={handleMouseLeave}
-	role="region"
 	aria-label="Promociones principales"
 >
 	<!-- Background -->
@@ -121,14 +120,6 @@
 
 	<!-- Content -->
 	<div class="hero-content">
-		<!-- Logo -->
-		<div class="hero-brand">
-			<div class="brand-logo">
-				<img src="/images/logo-icon.png" alt="La Nutria" class="logo-img" />
-			</div>
-			<span class="brand-name">La Nutria</span>
-		</div>
-
 		<!-- Carousel -->
 		<div class="carousel" role="tabpanel" aria-live="polite">
 			{#each slides as slide, index}
@@ -197,9 +188,10 @@
 		background: var(--color-canvas, #0f0f0f);
 	}
 
-	/* Adjust center point on mobile to account for MobileNav */
+	/* Adjust center point on mobile to account for MobileNav and Header */
 	@media (max-width: 1023px) {
 		.hero-v2 {
+			padding-top: var(--header-height, 72px);
 			padding-bottom: calc(var(--mobile-nav-height, 72px) + env(safe-area-inset-bottom) + 2rem);
 		}
 	}
@@ -286,40 +278,6 @@
 		flex-direction: column;
 		align-items: center;
 		gap: var(--space-md, 1.5rem);
-	}
-
-	/* Brand */
-	.hero-brand {
-		display: flex;
-		align-items: center;
-		gap: var(--space-sm, 0.75rem);
-		animation: fadeInUp 0.6s ease-out;
-	}
-
-	.brand-logo {
-		width: 72px;
-		height: 72px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		background: transparent;
-		border-radius: 0.5rem;
-		overflow: hidden;
-	}
-
-	.logo-img {
-		width: 100%;
-		height: 100%;
-		object-fit: contain;
-		filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
-	}
-
-	.brand-name {
-		font-family: var(--font-heading, 'Outfit', sans-serif);
-		font-size: 1.5rem;
-		font-weight: 700;
-		color: var(--color-text-primary, #f5f5f5);
-		letter-spacing: -0.02em;
 	}
 
 	/* Carousel */
@@ -489,20 +447,6 @@
 
 	/* Responsive */
 	@media (min-width: 768px) {
-		.brand-logo {
-			width: 96px;
-			height: 96px;
-		}
-
-		.logo-img {
-			width: 100%;
-			height: 100%;
-		}
-
-		.brand-name {
-			font-size: 2rem;
-		}
-
 		.nav-arrows {
 			display: flex;
 		}
